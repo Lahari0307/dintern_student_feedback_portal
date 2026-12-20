@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email | Feedback Studio</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<div class="auth-layout">
+
+    <section class="auth-visual">
+        <div class="visual-content">
+            <span class="visual-tag">One Last Step</span>
+
+            <h1>Every Great Change Begins With a Voice.</h1>
+
+            <p>
+                Verify your email address to activate your Feedback
+                Studio account and join a community that values
+                meaningful academic experiences.
+            </p>
+        </div>
+    </section>
+
+    <main class="auth-panel">
+        <div class="auth-card">
+
+            <div class="brand">
+                Feedback<span>Studio.</span>
+            </div>
+
+            <p class="auth-eyebrow">Email Verification</p>
+
+            <h2>Check your inbox</h2>
+
+            <p class="auth-description">
+                We've sent a six-digit verification code to your
+                registered email address. Enter it below to continue.
+            </p>
+
+            <div id="otpMessage" class="auth-message"></div>
+
+            <form id="verifyOtpForm">
+
+                <div class="form-group">
+                    <label for="otp">Verification Code</label>
+
+                    <input
+                        type="text"
+                        id="otp"
+                        placeholder="Enter 6-digit OTP"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        autocomplete="one-time-code"
+                        required
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="verifyButton"
+                >
+                    Verify Email
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                Didn't receive the code?
+                <button
+                    type="button"
+                    class="auth-link"
+                    id="resendOtpButton"
+                    style="background:none;border:none;cursor:pointer;font-family:inherit;"
+                >
+                    Resend OTP
+                </button>
+            </div>
+
+            <div class="auth-footer">
+                <a href="register.html" class="auth-link">
+                    Back to Registration
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

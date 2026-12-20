@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">A</div>
+            <div>
+                <h3 id="sidebarName">Administrator</h3>
+                <p>Portal Management</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">MANAGEMENT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                Overview
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+            <a href="faculty.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                Faculty
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Departments & Subjects
+            </a>
+
+            <a href="assignments.html" class="nav-link">
+                <span class="nav-icon">⇄</span>
+                Course Assignments
+            </a>
+
+            <a href="form-builder.html" class="nav-link">
+                <span class="nav-icon">✎</span>
+                Feedback Form Builder
+            </a>
+            <a href="feedback-periods.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Feedback Periods</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Analytics & Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span>
+                Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Administration / Overview</p>
+                <h2>Admin Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Administrator Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="admin-welcome-banner">
+
+            <div class="admin-welcome-content">
+
+                <span class="welcome-label">ADMINISTRATION OVERVIEW</span>
+
+                <h1>Building a Better Learning Experience.</h1>
+
+                <p>
+                    Welcome back, <strong id="adminName">Administrator</strong>.
+                    Manage your academic community, monitor feedback
+                    participation and turn student voices into meaningful change.
+                </p>
+
+                <a href="analytics.html" class="welcome-btn">
+                    Explore Insights →
+                </a>
+
+            </div>
+
+            <div class="admin-welcome-art">
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+                    alt="Academic team collaborating"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- OVERVIEW STATISTICS -->
+        <section class="admin-stats-grid">
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-icon">♙</span>
+                    <span class="admin-stat-label">STUDENTS</span>
+                </div>
+
+                <h2 id="adminTotalStudents">—</h2>
+                <p>Registered student accounts</p>
+            </article>
+
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-icon">♧</span>
+                    <span class="admin-stat-label">FACULTY</span>
+                </div>
+
+                <h2 id="adminTotalFaculty">—</h2>
+                <p>Registered faculty members</p>
+            </article>
+
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-icon">▤</span>
+                    <span class="admin-stat-label">SUBJECTS</span>
+                </div>
+
+                <h2 id="adminTotalSubjects">—</h2>
+                <p>Academic subjects available</p>
+            </article>
+
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-icon">✦</span>
+                    <span class="admin-stat-label">FEEDBACK</span>
+                </div>
+
+                <h2 id="adminTotalFeedback">—</h2>
+                <p>Total feedback submissions</p>
+            </article>
+
+        </section>
+
+
+        <!-- ANALYTICS OVERVIEW -->
+        <section class="admin-overview-grid">
+
+            <!-- PARTICIPATION -->
+            <article class="admin-panel admin-participation-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <p class="section-eyebrow">STUDENT ENGAGEMENT</p>
+                        <h2>Feedback Participation</h2>
+                    </div>
+
+                    <a href="analytics.html">View Report →</a>
+
+                </div>
+
+                <div class="admin-participation-content">
+
+                    <div class="participation-circle" id="participationCircle">
+
+                        <div>
+                            <h3 id="adminParticipationRate">—%</h3>
+                            <p>Participation</p>
+                        </div>
+
+                    </div>
+
+                    <div class="participation-details">
+
+                        <div>
+                            <span class="participation-dot submitted-dot"></span>
+                            <div>
+                                <h4 id="adminSubmittedCount">—</h4>
+                                <p>Feedback received</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="participation-dot pending-dot"></span>
+                            <div>
+                                <h4 id="adminPendingCount">—</h4>
+                                <p>Awaiting feedback</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- AVERAGE RATING -->
+            <article class="admin-panel admin-rating-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <p class="section-eyebrow">ACADEMIC EXPERIENCE</p>
+                        <h2>Overall Feedback Rating</h2>
+                    </div>
+
+                </div>
+
+                <div class="admin-rating-content">
+
+                    <div class="admin-rating-number">
+                        <h3 id="adminAverageRating">—</h3>
+                        <span>/ 5.0</span>
+                    </div>
+
+                    <div class="admin-rating-stars">★★★★★</div>
+
+                    <p>
+                        Average rating across submitted academic feedback.
+                    </p>
+
+                    <div class="rating-progress-track">
+                        <div class="rating-progress-fill" id="adminRatingProgress"></div>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- LOWER DASHBOARD -->
+        <section class="admin-bottom-grid">
+
+
+            <!-- RECENT FEEDBACK -->
+            <article class="admin-panel admin-recent-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <p class="section-eyebrow">LATEST ACTIVITY</p>
+                        <h2>Recent Feedback</h2>
+                    </div>
+
+                    <a href="analytics.html">View All →</a>
+
+                </div>
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>SUBJECT</th>
+                                <th>RATING</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminRecentFeedback">
+
+                            <tr>
+                                <td colspan="3">Loading recent feedback...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+
+            <!-- DEPARTMENT INSIGHTS -->
+            <article class="admin-panel admin-department-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <p class="section-eyebrow">ACADEMIC COMMUNITY</p>
+                        <h2>Department Insights</h2>
+                    </div>
+
+                    <a href="subjects.html">Manage →</a>
+
+                </div>
+
+                <div id="adminDepartmentInsights">
+
+                    <div class="admin-loading-state">
+                        <span>✦</span>
+                        <p>Department information will appear here.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="admin-quick-actions-section">
+
+            <div class="admin-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">MANAGE YOUR PORTAL</p>
+                    <h2>Quick Actions</h2>
+                </div>
+
+                <p>Everything you need, just a click away.</p>
+
+            </div>
+
+
+            <div class="admin-quick-actions-grid">
+
+                <a href="students.html" class="admin-action-card">
+                    <span>♙</span>
+                    <h3>Manage Students</h3>
+                    <p>View and organise student records.</p>
+                    <b>Explore →</b>
+                </a>
+
+                <a href="faculty.html" class="admin-action-card">
+                    <span>♧</span>
+                    <h3>Manage Faculty</h3>
+                    <p>Maintain faculty information.</p>
+                    <b>Explore →</b>
+                </a>
+
+                <a href="assignments.html" class="admin-action-card">
+                    <span>⇄</span>
+                    <h3>Course Assignments</h3>
+                    <p>Connect faculty with subjects.</p>
+                    <b>Explore →</b>
+                </a>
+
+                <a href="form-builder.html" class="admin-action-card">
+                    <span>✎</span>
+                    <h3>Form Builder</h3>
+                    <p>Customise academic feedback forms.</p>
+                    <b>Explore →</b>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Administration Workspace</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

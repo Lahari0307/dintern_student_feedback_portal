@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Subjects | Feedback Studio</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">Feedback<span>Studio.</span></div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">S</div>
+            <div>
+                <h3 id="sidebarName">Student Portal</h3>
+                <p>Learning Community</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+            <a href="subjects.html" class="nav-link active">
+                <span class="nav-icon">▤</span> My Subjects
+            </a>
+            <a href="feedback.html" class="nav-link">
+                <span class="nav-icon">✎</span> Share Feedback
+            </a>
+            <a href="submissions.html" class="nav-link">
+                <span class="nav-icon">♡</span> Feedback Library
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="nav-heading">ACCOUNT</p>
+            <a href="../change-password.html" class="nav-link">
+                <span class="nav-icon">⚙</span> Change Password
+            </a>
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <p class="breadcrumb">Student Workspace / My Subjects</p>
+                <h2>My Subjects</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Your Learning Space</span>
+                </div>
+                <div class="topbar-avatar" id="topbarAvatar">S</div>
+            </div>
+        </header>
+
+        <section class="subjects-hero">
+            <div>
+                <span class="welcome-label">YOUR ACADEMIC JOURNEY</span>
+                <h1>Explore What You're Learning.</h1>
+                <p>
+                    Your subjects, your faculty and your opportunity
+                    to make every classroom experience better.
+                </p>
+            </div>
+            <div class="subjects-hero-decoration">✧</div>
+        </section>
+
+        <section class="subject-summary-grid">
+
+            <div class="subject-summary-card">
+                <span>▤</span>
+                <div>
+                    <p>Total Subjects</p>
+                    <h3 id="subjectCount">—</h3>
+                </div>
+            </div>
+
+            <div class="subject-summary-card">
+                <span>✎</span>
+                <div>
+                    <p>Feedback Pending</p>
+                    <h3 id="subjectPending">—</h3>
+                </div>
+            </div>
+
+            <div class="subject-summary-card">
+                <span>♡</span>
+                <div>
+                    <p>Feedback Submitted</p>
+                    <h3 id="subjectSubmitted">—</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="subjects-section">
+
+            <div class="subjects-section-heading">
+                <div>
+                    <p class="section-eyebrow">YOUR COURSE COLLECTION</p>
+                    <h2>Enrolled Subjects</h2>
+                </div>
+
+                <div class="subject-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="subjectSearch"
+                        placeholder="Search subjects..."
+                    >
+                </div>
+            </div>
+
+            <div class="subject-filter-row">
+                <button class="subject-filter active" data-filter="all">
+                    All Subjects
+                </button>
+                <button class="subject-filter" data-filter="pending">
+                    Pending Feedback
+                </button>
+                <button class="subject-filter" data-filter="submitted">
+                    Submitted
+                </button>
+            </div>
+
+            <div id="subjectsGrid" class="subjects-grid">
+
+                <div class="subjects-loading">
+                    <span>✧</span>
+                    <p>Your enrolled subjects will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+            <p>Made for a better learning experience.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/student.js"></script>
+
+</body>
+</html>

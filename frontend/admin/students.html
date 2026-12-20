@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Students | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">A</div>
+            <div>
+                <h3 id="sidebarName">Administrator</h3>
+                <p>Portal Management</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">MANAGEMENT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="students.html" class="nav-link active">
+                <span class="nav-icon">♙</span> Students
+            </a>
+
+            <a href="faculty.html" class="nav-link">
+                <span class="nav-icon">♧</span> Faculty
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span> Departments & Subjects
+            </a>
+
+            <a href="assignments.html" class="nav-link">
+                <span class="nav-icon">⇄</span> Course Assignments
+            </a>
+
+            <a href="form-builder.html" class="nav-link">
+                <span class="nav-icon">✎</span> Feedback Form Builder
+            </a>
+            <a href="feedback-periods.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Feedback Periods</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span> Analytics & Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Administration / Students</p>
+                <h2>Student Management</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Administrator Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="management-hero">
+
+            <div class="management-hero-content">
+
+                <span class="welcome-label">STUDENT COMMUNITY</span>
+
+                <h1>Every Student, Every Story.</h1>
+
+                <p>
+                    Keep your academic community organised.
+                    Manage student profiles, monitor account activity
+                    and maintain accurate student records.
+                </p>
+
+            </div>
+
+            <div class="management-hero-decoration">♙</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="management-stats-grid">
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">♙</span>
+                <div>
+                    <p>Total Students</p>
+                    <h3 id="studentTotalCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">✦</span>
+                <div>
+                    <p>Active Accounts</p>
+                    <h3 id="studentActiveCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">◷</span>
+                <div>
+                    <p>Inactive Accounts</p>
+                    <h3 id="studentInactiveCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">▤</span>
+                <div>
+                    <p>Departments</p>
+                    <h3 id="studentDepartmentCount">—</h3>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- STUDENT RECORDS -->
+        <section class="management-section">
+
+            <div class="management-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">ACADEMIC DIRECTORY</p>
+                    <h2>Student Records</h2>
+                    <p>View and manage registered students.</p>
+                </div>
+
+                <button type="button" class="primary-action-btn" id="addStudentButton">
+                    + Add Student
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="management-toolbar">
+
+                <div class="management-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="studentSearch"
+                        placeholder="Search name, roll number or email..."
+                    >
+                </div>
+
+                <div class="management-filters">
+
+                    <select id="studentDepartmentFilter">
+                        <option value="all">All Departments</option>
+                    </select>
+
+                    <select id="studentSemesterFilter">
+                        <option value="all">All Semesters</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+
+                    <select id="studentStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="management-table-wrapper">
+
+                <table class="management-table">
+
+                    <thead>
+                        <tr>
+                            <th>STUDENT</th>
+                            <th>ROLL NUMBER</th>
+                            <th>DEPARTMENT</th>
+                            <th>SEMESTER</th>
+                            <th>EMAIL</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentsTableBody">
+
+                        <tr>
+                            <td colspan="7">
+                                Student records will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="management-pagination">
+
+                <p id="studentPaginationInfo">
+                    Showing student records
+                </p>
+
+                <div>
+                    <button type="button" id="studentPreviousPage" disabled>
+                        ← Previous
+                    </button>
+
+                    <button type="button" id="studentNextPage" disabled>
+                        Next →
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT STUDENT MODAL -->
+        <div class="management-modal-overlay" id="studentModal">
+
+            <div class="management-modal">
+
+                <button
+                    type="button"
+                    class="management-modal-close"
+                    id="closeStudentModal"
+                >
+                    ×
+                </button>
+
+                <p class="section-eyebrow">STUDENT DIRECTORY</p>
+
+                <h2 id="studentModalTitle">Add New Student</h2>
+
+                <p class="modal-description">
+                    Enter the student's academic and account information.
+                </p>
+
+                <form id="studentForm">
+
+                    <input type="hidden" id="editStudentId">
+
+                    <div class="management-form-grid">
+
+                        <div class="form-group">
+                            <label for="studentFullName">Full Name</label>
+                            <input
+                                type="text"
+                                id="studentFullName"
+                                placeholder="Enter full name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentRollNumber">Roll Number</label>
+                            <input
+                                type="text"
+                                id="studentRollNumber"
+                                placeholder="Enter roll number"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentEmail">College Email</label>
+                            <input
+                                type="email"
+                                id="studentEmail"
+                                placeholder="Enter college email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentDepartment">Department</label>
+                            <select id="studentDepartment" required>
+                                <option value="">Select department</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentSemester">Semester</label>
+                            <select id="studentSemester" required>
+                                <option value="">Select semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div id="studentFormMessage" class="auth-message"></div>
+
+                    <div class="management-modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-action-btn"
+                            id="cancelStudentModal"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-action-btn"
+                            id="saveStudentButton"
+                        >
+                            Save Student
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT DETAILS MODAL -->
+        <div class="management-modal-overlay" id="studentDetailsModal">
+
+            <div class="management-modal">
+
+                <button
+                    type="button"
+                    class="management-modal-close"
+                    id="closeStudentDetailsModal"
+                >
+                    ×
+                </button>
+
+                <p class="section-eyebrow">STUDENT PROFILE</p>
+
+                <h2>Student Information</h2>
+
+                <div id="studentDetailsContent"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Administration Workspace</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Database
+backend/feedback.db
+backend/feedback.db-*
+backend/*.sqlite
+backend/*.sqlite-*
+
+# Logs
+*.log
+npm-debug.log*
+
+# System and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Local backup files
+*.backup
+*.backup*

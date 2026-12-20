@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics & Reports | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">A</div>
+            <div>
+                <h3 id="sidebarName">Administrator</h3>
+                <p>Portal Management</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">MANAGEMENT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span> Students
+            </a>
+
+            <a href="faculty.html" class="nav-link">
+                <span class="nav-icon">♧</span> Faculty
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span> Departments & Subjects
+            </a>
+
+            <a href="assignments.html" class="nav-link">
+                <span class="nav-icon">⇄</span> Course Assignments
+            </a>
+
+            <a href="form-builder.html" class="nav-link">
+                <span class="nav-icon">✎</span> Feedback Form Builder
+            </a>
+            <a href="feedback-periods.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Feedback Periods</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link active">
+                <span class="nav-icon">▥</span> Analytics & Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Administration / Insights</p>
+                <h2>Analytics & Reports</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Administrator Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="management-hero analytics-management-hero">
+
+            <div class="management-hero-content">
+
+                <span class="welcome-label">INSTITUTIONAL INSIGHTS</span>
+
+                <h1>Turning Student Voices into Meaningful Progress.</h1>
+
+                <p>
+                    Discover academic trends, understand student
+                    experiences and make informed decisions through
+                    comprehensive feedback analytics.
+                </p>
+
+            </div>
+
+            <div class="management-hero-decoration">▥</div>
+
+        </section>
+
+
+        <!-- REPORT FILTERS -->
+        <section class="analytics-filter-panel">
+
+            <div>
+                <p class="section-eyebrow">REPORT CONFIGURATION</p>
+                <h2>Explore Feedback Insights</h2>
+            </div>
+
+            <div class="analytics-filter-controls">
+
+                <select id="analyticsAcademicYear">
+                    <option value="all">All Academic Years</option>
+                </select>
+
+                <select id="analyticsDepartment">
+                    <option value="all">All Departments</option>
+                </select>
+
+                <select id="analyticsSemester">
+                    <option value="all">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+
+                <button
+                    type="button"
+                    class="primary-action-btn"
+                    id="applyAnalyticsFilters"
+                >
+                    Apply Filters
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY STATISTICS -->
+        <section class="management-stats-grid">
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">▤</span>
+                <div>
+                    <p>Total Submissions</p>
+                    <h3 id="analyticsTotalFeedback">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">☆</span>
+                <div>
+                    <p>Average Rating</p>
+                    <h3 id="analyticsAverageRating">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">♙</span>
+                <div>
+                    <p>Participation Rate</p>
+                    <h3 id="analyticsParticipationRate">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">♧</span>
+                <div>
+                    <p>Faculty Evaluated</p>
+                    <h3 id="analyticsFacultyCount">—</h3>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- ANALYTICS GRID -->
+        <section class="analytics-content-grid">
+
+
+            <!-- FEEDBACK TREND -->
+            <article class="analytics-card analytics-large-card">
+
+                <div class="analytics-card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">SUBMISSION ACTIVITY</p>
+                        <h2>Feedback Participation Trend</h2>
+                        <p>Track feedback submissions over time.</p>
+                    </div>
+
+                    <span class="analytics-card-icon">↗</span>
+
+                </div>
+
+                <div class="analytics-chart-area">
+
+                    <canvas
+                        id="feedbackTrendChart"
+                        aria-label="Feedback submission trend chart"
+                        role="img"
+                    ></canvas>
+
+                    <p class="chart-empty-message" id="feedbackTrendEmpty">
+                        Feedback trend data will appear here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- RATING DISTRIBUTION -->
+            <article class="analytics-card">
+
+                <div class="analytics-card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">STUDENT RATINGS</p>
+                        <h2>Rating Distribution</h2>
+                        <p>Overall feedback rating breakdown.</p>
+                    </div>
+
+                </div>
+
+                <div class="analytics-chart-area rating-chart-area">
+
+                    <canvas
+                        id="ratingDistributionChart"
+                        aria-label="Rating distribution chart"
+                        role="img"
+                    ></canvas>
+
+                    <p class="chart-empty-message" id="ratingDistributionEmpty">
+                        Rating data will appear here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- DEPARTMENT PERFORMANCE -->
+            <article class="analytics-card">
+
+                <div class="analytics-card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">ACADEMIC COMPARISON</p>
+                        <h2>Department Performance</h2>
+                        <p>Compare average department ratings.</p>
+                    </div>
+
+                </div>
+
+                <div class="analytics-chart-area">
+
+                    <canvas
+                        id="departmentPerformanceChart"
+                        aria-label="Department performance chart"
+                        role="img"
+                    ></canvas>
+
+                    <p class="chart-empty-message" id="departmentPerformanceEmpty">
+                        Department insights will appear here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- CRITERIA INSIGHTS -->
+            <article class="analytics-card">
+
+                <div class="analytics-card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">TEACHING QUALITY</p>
+                        <h2>Evaluation Criteria</h2>
+                        <p>Understand ratings across teaching dimensions.</p>
+                    </div>
+
+                </div>
+
+                <div id="criteriaAnalyticsList" class="criteria-analytics-list">
+
+                    <p class="analytics-placeholder">
+                        Evaluation insights will appear here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- DEPARTMENT REPORT TABLE -->
+        <section class="management-section analytics-table-section">
+
+            <div class="management-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">DEPARTMENT BREAKDOWN</p>
+                    <h2>Department Feedback Summary</h2>
+
+                    <p>
+                        Compare participation, submission counts and
+                        average ratings across departments.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="management-table-wrapper">
+
+                <table class="management-table">
+
+                    <thead>
+                        <tr>
+                            <th>DEPARTMENT</th>
+                            <th>STUDENTS</th>
+                            <th>SUBMISSIONS</th>
+                            <th>PARTICIPATION</th>
+                            <th>AVERAGE RATING</th>
+                            <th>PERFORMANCE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="departmentAnalyticsTable">
+
+                        <tr>
+                            <td colspan="6">
+                                Department analytics will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FACULTY INSIGHTS -->
+        <section class="management-section analytics-table-section">
+
+            <div class="management-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">TEACHING INSIGHTS</p>
+                    <h2>Faculty Feedback Overview</h2>
+
+                    <p>
+                        Review aggregated feedback for faculty members.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="management-toolbar">
+
+                <div class="management-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="facultyAnalyticsSearch"
+                        placeholder="Search faculty member..."
+                    >
+
+                </div>
+
+                <div class="management-filters">
+
+                    <select id="facultyAnalyticsDepartment">
+                        <option value="all">All Departments</option>
+                    </select>
+
+                    <select id="facultyAnalyticsRating">
+                        <option value="all">All Ratings</option>
+                        <option value="excellent">Excellent (4.5–5)</option>
+                        <option value="good">Good (3.5–4.49)</option>
+                        <option value="average">Average (2.5–3.49)</option>
+                        <option value="low">Needs Attention (Below 2.5)</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="management-table-wrapper">
+
+                <table class="management-table">
+
+                    <thead>
+                        <tr>
+                            <th>FACULTY MEMBER</th>
+                            <th>DEPARTMENT</th>
+                            <th>SUBJECTS</th>
+                            <th>RESPONSES</th>
+                            <th>AVERAGE RATING</th>
+                            <th>INSIGHTS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="facultyAnalyticsTable">
+
+                        <tr>
+                            <td colspan="6">
+                                Faculty insights will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPORT REPORTS -->
+        <section class="report-export-section">
+
+            <div class="report-export-content">
+
+                <p class="section-eyebrow">REPORT GENERATION</p>
+
+                <h2>Your Insights, Ready to Share.</h2>
+
+                <p>
+                    Generate downloadable reports to support academic
+                    reviews, institutional planning and quality improvement.
+                </p>
+
+                <div class="report-export-actions">
+
+                    <button
+                        type="button"
+                        class="primary-action-btn"
+                        id="exportCSVButton"
+                    >
+                        ↓ Export CSV
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-action-btn"
+                        id="exportExcelButton"
+                    >
+                        ↓ Export Excel
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-action-btn"
+                        id="exportPDFButton"
+                    >
+                        ↓ Export PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="report-export-decoration">✦</div>
+
+        </section>
+
+
+        <div id="analyticsMessage" class="auth-message"></div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Administration Workspace</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

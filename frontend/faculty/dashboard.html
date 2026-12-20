@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Dashboard | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">F</div>
+            <div>
+                <h3 id="sidebarName">Faculty Member</h3>
+                <p>Faculty Workspace</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">FACULTY SPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link active">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="insights.html" class="nav-link">
+                <span class="nav-icon">▥</span> Feedback Insights
+            </a>
+
+            <a href="../change-password.html" class="nav-link">
+                <span class="nav-icon">♙</span> Change Password
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Faculty Workspace / Overview</p>
+                <h2>Faculty Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Your Academic Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">F</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner faculty-welcome-banner">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">YOUR TEACHING SPACE</span>
+
+                <h1>Inspiring Growth, One Class at a Time.</h1>
+
+                <p>
+                    Welcome back, <strong id="facultyName">Faculty Member</strong>.
+                    Explore your teaching feedback, understand student
+                    perspectives and discover opportunities to grow.
+                </p>
+
+                <a href="insights.html" class="welcome-action">
+                    Explore My Insights <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="welcome-image">
+                <img
+                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85"
+                    alt="Faculty member teaching students in a classroom"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid faculty-stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon">▤</div>
+
+                <div>
+                    <p>Assigned Subjects</p>
+                    <h2 id="facultySubjectCount">—</h2>
+                    <span>Current academic allocation</span>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">✦</div>
+
+                <div>
+                    <p>Average Rating</p>
+                    <h2 id="facultyAverageRating">—</h2>
+                    <span>Overall student rating</span>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">▥</div>
+
+                <div>
+                    <p>Feedback Responses</p>
+                    <h2 id="facultyResponseCount">—</h2>
+                    <span>Total responses received</span>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">☆</div>
+
+                <div>
+                    <p>Teaching Recognition</p>
+                    <h2 id="facultyRecognition">—</h2>
+                    <span>Based on aggregated ratings</span>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- MAIN DASHBOARD GRID -->
+        <section class="dashboard-content-grid">
+
+
+            <!-- SUBJECT OVERVIEW -->
+            <article class="dashboard-card faculty-subjects-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">YOUR TEACHING RESPONSIBILITIES</p>
+                        <h2>Assigned Subjects</h2>
+                    </div>
+
+                    <a href="insights.html" class="text-link">
+                        View Insights →
+                    </a>
+
+                </div>
+
+                <div id="facultySubjectOverview" class="faculty-subject-overview">
+
+                    <div class="empty-state">
+                        <span>▤</span>
+                        <p>Your assigned subjects will appear here.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- RATING SUMMARY -->
+            <article class="dashboard-card faculty-rating-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">STUDENT EXPERIENCE</p>
+                        <h2>Your Rating Overview</h2>
+                    </div>
+
+                </div>
+
+                <div class="faculty-rating-summary">
+
+                    <div class="faculty-rating-number">
+                        <h1 id="facultyRatingDisplay">—</h1>
+                        <span>out of 5</span>
+                    </div>
+
+                    <div class="faculty-rating-description">
+                        <div id="facultyRatingStars">☆☆☆☆☆</div>
+
+                        <p id="facultyRatingDescription">
+                            Your aggregated student feedback rating.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="faculty-rating-progress">
+
+                    <div class="rating-progress-row">
+                        <span>Teaching Clarity</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="facultyClarityProgress"></div>
+                        </div>
+                        <strong id="facultyClarityRating">—</strong>
+                    </div>
+
+                    <div class="rating-progress-row">
+                        <span>Syllabus Coverage</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="facultySyllabusProgress"></div>
+                        </div>
+                        <strong id="facultySyllabusRating">—</strong>
+                    </div>
+
+                    <div class="rating-progress-row">
+                        <span>Punctuality</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="facultyPunctualityProgress"></div>
+                        </div>
+                        <strong id="facultyPunctualityRating">—</strong>
+                    </div>
+
+                    <div class="rating-progress-row">
+                        <span>Doubt Resolution</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="facultyDoubtProgress"></div>
+                        </div>
+                        <strong id="facultyDoubtRating">—</strong>
+                    </div>
+
+                </div>
+
+                <a href="insights.html" class="rating-insights-link">
+                    Discover detailed feedback insights →
+                </a>
+
+            </article>
+
+
+            <!-- RECENT FEEDBACK -->
+            <article class="dashboard-card faculty-recent-feedback">
+
+                <div class="card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">STUDENT VOICES</p>
+                        <h2>Recent Feedback</h2>
+                    </div>
+
+                    <a href="insights.html" class="text-link">
+                        View All →
+                    </a>
+
+                </div>
+
+                <div id="facultyRecentFeedback" class="faculty-feedback-list">
+
+                    <div class="empty-state">
+                        <span>♡</span>
+                        <p>Recent student feedback will appear here.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- GROWTH CARD -->
+            <article class="dashboard-card faculty-growth-card">
+
+                <div class="growth-card-decoration">✦</div>
+
+                <p class="section-eyebrow">A MOMENT FOR REFLECTION</p>
+
+                <h2>Every Perspective Helps Us Grow.</h2>
+
+                <p>
+                    Student feedback is an opportunity to celebrate
+                    your strengths, recognise what matters to learners
+                    and continuously improve the classroom experience.
+                </p>
+
+                <a href="insights.html" class="growth-card-link">
+                    Explore Your Teaching Insights →
+                </a>
+
+            </article>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Faculty Workspace</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/faculty.js"></script>
+
+</body>
+</html>

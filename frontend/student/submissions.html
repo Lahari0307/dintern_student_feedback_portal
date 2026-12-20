@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback Library | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">S</div>
+            <div>
+                <h3 id="sidebarName">Student Portal</h3>
+                <p>Learning Community</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span> My Subjects
+            </a>
+
+            <a href="feedback.html" class="nav-link">
+                <span class="nav-icon">✎</span> Share Feedback
+            </a>
+
+            <a href="submissions.html" class="nav-link active">
+                <span class="nav-icon">♡</span> Feedback Library
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="../change-password.html" class="nav-link">
+                <span class="nav-icon">⚙</span> Change Password
+            </a>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Student Workspace / Feedback Library</p>
+                <h2>Feedback Library</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Your Learning Space</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">S</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- LIBRARY HERO -->
+        <section class="library-hero">
+
+            <div class="library-hero-content">
+
+                <span class="welcome-label">YOUR VOICE, PRESERVED</span>
+
+                <h1>Every Thought Makes a Difference.</h1>
+
+                <p>
+                    Revisit your shared experiences, explore your
+                    contributions and keep track of your academic feedback.
+                </p>
+
+            </div>
+
+            <div class="library-hero-decoration">♡</div>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="library-stats">
+
+            <div class="library-stat-card">
+                <span class="library-stat-icon">▤</span>
+                <div>
+                    <p>Total Submissions</p>
+                    <h3 id="libraryTotal">—</h3>
+                </div>
+            </div>
+
+            <div class="library-stat-card">
+                <span class="library-stat-icon">✦</span>
+                <div>
+                    <p>Average Rating</p>
+                    <h3 id="libraryAverage">—</h3>
+                </div>
+            </div>
+
+            <div class="library-stat-card">
+                <span class="library-stat-icon">♡</span>
+                <div>
+                    <p>Anonymous Submissions</p>
+                    <h3 id="libraryAnonymous">—</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FEEDBACK COLLECTION -->
+        <section class="library-section">
+
+            <div class="library-heading">
+
+                <div>
+                    <p class="section-eyebrow">YOUR CONTRIBUTIONS</p>
+                    <h2>All Feedback Submissions</h2>
+                    <p class="library-subtitle">
+                        A collection of your academic experiences and suggestions.
+                    </p>
+                </div>
+
+                <a href="feedback.html" class="welcome-btn">
+                    + New Feedback
+                </a>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="library-toolbar">
+
+                <div class="library-search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="librarySearch"
+                        placeholder="Search by subject, faculty or comments..."
+                    >
+                </div>
+
+                <div class="library-filters">
+
+                    <select id="libraryStatusFilter">
+                        <option value="all">All Submissions</option>
+                        <option value="submitted">Submitted</option>
+                        <option value="anonymous">Anonymous</option>
+                        <option value="identified">Identified</option>
+                    </select>
+
+                    <select id="libraryRatingFilter">
+                        <option value="all">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEEDBACK LIST -->
+            <div id="feedbackLibraryList" class="feedback-library-list">
+
+                <div class="library-empty-state">
+                    <span>♡</span>
+                    <h3>Your feedback collection starts here.</h3>
+                    <p>
+                        Your submitted feedback will appear here once
+                        you share your first academic experience.
+                    </p>
+                    <a href="feedback.html" class="welcome-btn">
+                        Share Your First Feedback →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="library-pagination" id="libraryPagination">
+
+                <p id="libraryPageInfo">Showing your feedback submissions</p>
+
+                <div>
+                    <button type="button" id="previousPage" disabled>
+                        ← Previous
+                    </button>
+
+                    <button type="button" id="nextPage" disabled>
+                        Next →
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEEDBACK DETAIL MODAL -->
+        <div class="feedback-modal-overlay" id="feedbackDetailModal">
+
+            <div class="feedback-modal">
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeFeedbackModal"
+                    aria-label="Close feedback details"
+                >
+                    ×
+                </button>
+
+                <p class="section-eyebrow">SUBMISSION DETAILS</p>
+
+                <h2 id="modalSubject">Feedback Details</h2>
+
+                <div id="feedbackDetailContent"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Made for a better learning experience.</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/student.js"></script>
+
+</body>
+</html>

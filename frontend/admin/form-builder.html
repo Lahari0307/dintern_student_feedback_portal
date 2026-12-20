@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback Form Builder | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">A</div>
+            <div>
+                <h3 id="sidebarName">Administrator</h3>
+                <p>Portal Management</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">MANAGEMENT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span> Students
+            </a>
+
+            <a href="faculty.html" class="nav-link">
+                <span class="nav-icon">♧</span> Faculty
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span> Departments & Subjects
+            </a>
+
+            <a href="assignments.html" class="nav-link">
+                <span class="nav-icon">⇄</span> Course Assignments
+            </a>
+
+            <a href="form-builder.html" class="nav-link active">
+                <span class="nav-icon">✎</span> Feedback Form Builder
+            </a>
+            <a href="feedback-periods.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Feedback Periods</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span> Analytics & Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Administration / Feedback Configuration</p>
+                <h2>Feedback Form Builder</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Administrator Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="management-hero form-builder-hero">
+
+            <div class="management-hero-content">
+
+                <span class="welcome-label">FEEDBACK CONFIGURATION</span>
+
+                <h1>Every Meaningful Voice Begins with the Right Questions.</h1>
+
+                <p>
+                    Design thoughtful academic feedback forms, define
+                    evaluation criteria and manage feedback collection
+                    periods for your institution.
+                </p>
+
+            </div>
+
+            <div class="management-hero-decoration">✎</div>
+
+        </section>
+
+
+        <!-- OVERVIEW CARDS -->
+        <section class="management-stats-grid">
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">✎</span>
+                <div>
+                    <p>Form Questions</p>
+                    <h3 id="formQuestionCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">☆</span>
+                <div>
+                    <p>Rating Criteria</p>
+                    <h3 id="formCriteriaCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">◷</span>
+                <div>
+                    <p>Active Feedback Periods</p>
+                    <h3 id="activePeriodCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">▤</span>
+                <div>
+                    <p>Saved Forms</p>
+                    <h3 id="savedFormCount">—</h3>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- FEEDBACK FORM CONFIGURATION -->
+        <section class="management-section">
+
+            <div class="management-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">FORM DESIGN</p>
+                    <h2>Academic Feedback Template</h2>
+
+                    <p>
+                        Configure the questions students will see when
+                        sharing their academic experience.
+                    </p>
+                </div>
+
+                <span class="form-status-label" id="formStatusLabel">
+                    Draft Configuration
+                </span>
+
+            </div>
+
+
+            <div class="form-builder-layout">
+
+                <!-- FORM SETTINGS -->
+                <div class="form-builder-card">
+
+                    <div class="builder-card-heading">
+                        <span>01</span>
+
+                        <div>
+                            <h3>Form Information</h3>
+                            <p>Set the basic details of the feedback form.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackFormTitle">Form Title</label>
+
+                        <input
+                            type="text"
+                            id="feedbackFormTitle"
+                            value="Academic Experience Feedback"
+                            placeholder="Enter form title"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackFormDescription">Description</label>
+
+                        <textarea
+                            id="feedbackFormDescription"
+                            rows="3"
+                            placeholder="Explain the purpose of this feedback form..."
+                        >Share your honest academic experience to help us improve teaching and learning.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackFormInstructions">Student Instructions</label>
+
+                        <textarea
+                            id="feedbackFormInstructions"
+                            rows="3"
+                            placeholder="Add instructions for students..."
+                        >Please provide honest and constructive feedback. Your responses will help improve the academic experience.</textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- RATING SETTINGS -->
+                <div class="form-builder-card">
+
+                    <div class="builder-card-heading">
+                        <span>02</span>
+
+                        <div>
+                            <h3>Rating Configuration</h3>
+                            <p>Define the rating scale used by students.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ratingScale">Rating Scale</label>
+
+                        <select id="ratingScale">
+                            <option value="5">1–5 Stars</option>
+                            <option value="10">1–10 Points</option>
+                        </select>
+                    </div>
+
+                    <div class="rating-preview">
+
+                        <div>
+                            <strong>Rating Preview</strong>
+                            <p>Students will use this scale to evaluate teaching.</p>
+                        </div>
+
+                        <div class="rating-preview-stars" id="ratingPreviewStars">
+                            ☆ ☆ ☆ ☆ ☆
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ratingLowLabel">Lowest Rating Label</label>
+
+                        <input
+                            type="text"
+                            id="ratingLowLabel"
+                            value="Needs Improvement"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ratingHighLabel">Highest Rating Label</label>
+
+                        <input
+                            type="text"
+                            id="ratingHighLabel"
+                            value="Excellent"
+                        >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RATING CRITERIA -->
+            <div class="form-builder-card full-builder-card">
+
+                <div class="builder-card-heading">
+
+                    <span>03</span>
+
+                    <div>
+                        <h3>Evaluation Criteria</h3>
+
+                        <p>
+                            Define the teaching and academic aspects
+                            students should evaluate.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="secondary-action-btn"
+                        id="addCriteriaButton"
+                    >
+                        + Add Criteria
+                    </button>
+
+                </div>
+
+
+                <div class="builder-list" id="criteriaList">
+
+                    <div class="builder-list-item">
+
+                        <div class="builder-item-number">01</div>
+
+                        <div class="builder-item-content">
+                            <strong>Teaching Clarity</strong>
+                            <p>How clearly the faculty explains concepts.</p>
+                        </div>
+
+                        <span class="builder-item-type">Rating</span>
+
+                        <button
+                            type="button"
+                            class="builder-remove-btn"
+                            data-remove-criteria
+                            aria-label="Remove Teaching Clarity"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <div class="builder-list-item">
+
+                        <div class="builder-item-number">02</div>
+
+                        <div class="builder-item-content">
+                            <strong>Syllabus Coverage</strong>
+                            <p>Completion and explanation of the syllabus.</p>
+                        </div>
+
+                        <span class="builder-item-type">Rating</span>
+
+                        <button
+                            type="button"
+                            class="builder-remove-btn"
+                            data-remove-criteria
+                            aria-label="Remove Syllabus Coverage"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <div class="builder-list-item">
+
+                        <div class="builder-item-number">03</div>
+
+                        <div class="builder-item-content">
+                            <strong>Punctuality</strong>
+                            <p>Regularity and timely conduct of classes.</p>
+                        </div>
+
+                        <span class="builder-item-type">Rating</span>
+
+                        <button
+                            type="button"
+                            class="builder-remove-btn"
+                            data-remove-criteria
+                            aria-label="Remove Punctuality"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <div class="builder-list-item">
+
+                        <div class="builder-item-number">04</div>
+
+                        <div class="builder-item-content">
+                            <strong>Doubt Resolution</strong>
+                            <p>Support provided when students need clarification.</p>
+                        </div>
+
+                        <span class="builder-item-type">Rating</span>
+
+                        <button
+                            type="button"
+                            class="builder-remove-btn"
+                            data-remove-criteria
+                            aria-label="Remove Doubt Resolution"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOM QUESTIONS -->
+            <div class="form-builder-card full-builder-card">
+
+                <div class="builder-card-heading">
+
+                    <span>04</span>
+
+                    <div>
+                        <h3>Additional Questions</h3>
+
+                        <p>
+                            Add custom questions to collect more
+                            detailed student feedback.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="secondary-action-btn"
+                        id="addQuestionButton"
+                    >
+                        + Add Question
+                    </button>
+
+                </div>
+
+
+                <div class="builder-list" id="customQuestionList">
+
+                    <div class="builder-list-item">
+
+                        <div class="builder-item-number">01</div>
+
+                        <div class="builder-item-content">
+                            <strong>What did you appreciate most about this course?</strong>
+                            <p>Long text response</p>
+                        </div>
+
+                        <span class="builder-item-type">Optional</span>
+
+                        <button
+                            type="button"
+                            class="builder-remove-btn"
+                            data-remove-question
+                            aria-label="Remove question"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <div class="builder-list-item">
+
+                        <div class="builder-item-number">02</div>
+
+                        <div class="builder-item-content">
+                            <strong>What improvements would you suggest?</strong>
+                            <p>Long text response</p>
+                        </div>
+
+                        <span class="builder-item-type">Optional</span>
+
+                        <button
+                            type="button"
+                            class="builder-remove-btn"
+                            data-remove-question
+                            aria-label="Remove question"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEEDBACK PERIODS -->
+            <div class="form-builder-card full-builder-card">
+
+                <div class="builder-card-heading">
+
+                    <span>05</span>
+
+                    <div>
+                        <h3>Feedback Collection Period</h3>
+
+                        <p>
+                            Set the dates during which students can
+                            submit their feedback.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="management-form-grid">
+
+                    <div class="form-group">
+                        <label for="feedbackPeriodTitle">Period Name</label>
+
+                        <input
+                            type="text"
+                            id="feedbackPeriodTitle"
+                            placeholder="Example: Semester 1 Feedback"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackPeriodAcademicYear">Academic Year</label>
+
+                        <select id="feedbackPeriodAcademicYear">
+                            <option value="">Select academic year</option>
+                            <option value="2026-2027">2026–2027</option>
+                            <option value="2027-2028">2027–2028</option>
+                            <option value="2028-2029">2028–2029</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackStartDate">Start Date</label>
+
+                        <input
+                            type="date"
+                            id="feedbackStartDate"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackEndDate">End Date</label>
+
+                        <input
+                            type="date"
+                            id="feedbackEndDate"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="feedback-period-toggle">
+
+                    <div>
+                        <strong>Enable Feedback Period</strong>
+
+                        <p>
+                            Allow students to submit feedback during
+                            the selected dates.
+                        </p>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input
+                            type="checkbox"
+                            id="feedbackPeriodActive"
+                        >
+                        <span class="toggle-slider"></span>
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="secondary-action-btn"
+                    id="saveFeedbackPeriodButton"
+                >
+                    Save Feedback Period
+                </button>
+
+            </div>
+
+
+            <!-- SAVE FORM -->
+            <div class="form-builder-footer">
+
+                <div>
+                    <strong>Ready to save your configuration?</strong>
+
+                    <p>
+                        Save your form settings before making them
+                        available to students.
+                    </p>
+                </div>
+
+                <div class="form-builder-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-action-btn"
+                        id="previewFeedbackFormButton"
+                    >
+                        Preview Form
+                    </button>
+
+                    <button
+                        type="button"
+                        class="primary-action-btn"
+                        id="saveFeedbackFormButton"
+                    >
+                        Save Form Configuration
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="formBuilderMessage" class="auth-message"></div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Administration Workspace</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD CRITERIA MODAL -->
+<div class="management-modal-overlay" id="criteriaModal">
+
+    <div class="management-modal">
+
+        <button
+            type="button"
+            class="management-modal-close"
+            id="closeCriteriaModal"
+        >
+            ×
+        </button>
+
+        <p class="section-eyebrow">FORM CUSTOMISATION</p>
+
+        <h2>Add Evaluation Criteria</h2>
+
+        <form id="criteriaForm">
+
+            <div class="form-group">
+                <label for="criteriaName">Criteria Name</label>
+
+                <input
+                    type="text"
+                    id="criteriaName"
+                    placeholder="Example: Classroom Engagement"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="criteriaDescription">Description</label>
+
+                <textarea
+                    id="criteriaDescription"
+                    rows="3"
+                    placeholder="Describe what students should evaluate..."
+                ></textarea>
+            </div>
+
+            <div id="criteriaFormMessage" class="auth-message"></div>
+
+            <div class="management-modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-action-btn"
+                    id="cancelCriteriaModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-action-btn"
+                >
+                    Add Criteria
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ADD QUESTION MODAL -->
+<div class="management-modal-overlay" id="questionModal">
+
+    <div class="management-modal">
+
+        <button
+            type="button"
+            class="management-modal-close"
+            id="closeQuestionModal"
+        >
+            ×
+        </button>
+
+        <p class="section-eyebrow">FORM CUSTOMISATION</p>
+
+        <h2>Add Feedback Question</h2>
+
+        <form id="questionForm">
+
+            <div class="form-group">
+                <label for="customQuestionText">Question</label>
+
+                <textarea
+                    id="customQuestionText"
+                    rows="3"
+                    placeholder="Enter your feedback question..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="customQuestionType">Response Type</label>
+
+                <select id="customQuestionType" required>
+                    <option value="text">Short Text</option>
+                    <option value="textarea">Long Text</option>
+                    <option value="rating">Rating</option>
+                    <option value="yes_no">Yes / No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="customQuestionRequired">Response Requirement</label>
+
+                <select id="customQuestionRequired">
+                    <option value="optional">Optional</option>
+                    <option value="required">Required</option>
+                </select>
+            </div>
+
+            <div id="questionFormMessage" class="auth-message"></div>
+
+            <div class="management-modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-action-btn"
+                    id="cancelQuestionModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-action-btn"
+                >
+                    Add Question
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- FORM PREVIEW MODAL -->
+<div class="management-modal-overlay" id="feedbackPreviewModal">
+
+    <div class="management-modal feedback-preview-modal">
+
+        <button
+            type="button"
+            class="management-modal-close"
+            id="closeFeedbackPreviewModal"
+        >
+            ×
+        </button>
+
+        <p class="section-eyebrow">STUDENT VIEW</p>
+
+        <h2 id="previewFormTitle">Academic Experience Feedback</h2>
+
+        <p id="previewFormDescription">
+            Share your academic experience.
+        </p>
+
+        <div id="feedbackPreviewContent"></div>
+
+    </div>
+
+</div>
+
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

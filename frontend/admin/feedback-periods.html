@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback Periods | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">A</div>
+
+            <div>
+                <h3 id="sidebarName">Administrator</h3>
+                <p>Portal Management</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Overview
+            </a>
+
+        </nav>
+
+        <p class="nav-heading">MANAGEMENT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+            <a href="faculty.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                Faculty
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Departments & Subjects
+            </a>
+
+            <a href="assignments.html" class="nav-link">
+                <span class="nav-icon">⇄</span>
+                Course Assignments
+            </a>
+
+            <a href="form-builder.html" class="nav-link">
+                <span class="nav-icon">✎</span>
+                Feedback Form Builder
+            </a>
+
+            <a href="feedback-periods.html" class="nav-link active">
+                <span class="nav-icon">◷</span>
+                Feedback Periods
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Analytics & Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="../change-password.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                Change Password
+            </a>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span>
+                Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main periods-page">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Administration / Feedback Management</p>
+                <h2>Feedback Periods</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Administrator Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <div class="periods-content">
+
+            <!-- HERO -->
+            <section class="periods-hero">
+
+                <div class="periods-hero-content">
+
+                    <span class="periods-eyebrow">
+                        PLAN · SCHEDULE · COLLECT
+                    </span>
+
+                    <h1>
+                        Every voice deserves
+                        <em>its moment.</em>
+                    </h1>
+
+                    <p>
+                        Create meaningful feedback cycles, organise
+                        academic schedules and give every student
+                        the opportunity to share their learning experience.
+                    </p>
+
+                    <div class="periods-hero-note">
+                        <span>✦</span>
+                        A thoughtful space for continuous improvement.
+                    </div>
+
+                </div>
+
+                <div class="periods-hero-art" aria-hidden="true">
+
+                    <div class="periods-art-circle">
+                        <span>◷</span>
+                    </div>
+
+                    <div class="periods-art-orbit orbit-one"></div>
+                    <div class="periods-art-orbit orbit-two"></div>
+
+                    <div class="periods-art-caption">
+                        Listen. Learn. Evolve.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="periods-stats-grid">
+
+                <article class="periods-stat-card">
+
+                    <div class="periods-stat-top">
+                        <span class="periods-stat-icon">▤</span>
+                        <span class="periods-stat-caption">OVERVIEW</span>
+                    </div>
+
+                    <p>Total Periods</p>
+
+                    <h3 id="periodTotalCount">0</h3>
+
+                    <span class="periods-stat-description">
+                        All scheduled cycles
+                    </span>
+
+                </article>
+
+
+                <article class="periods-stat-card">
+
+                    <div class="periods-stat-top">
+                        <span class="periods-stat-icon active-icon">●</span>
+                        <span class="periods-stat-caption">LIVE</span>
+                    </div>
+
+                    <p>Active Periods</p>
+
+                    <h3 id="periodActiveCount">0</h3>
+
+                    <span class="periods-stat-description">
+                        Currently accepting feedback
+                    </span>
+
+                </article>
+
+
+                <article class="periods-stat-card">
+
+                    <div class="periods-stat-top">
+                        <span class="periods-stat-icon upcoming-icon">◷</span>
+                        <span class="periods-stat-caption">UP NEXT</span>
+                    </div>
+
+                    <p>Upcoming Periods</p>
+
+                    <h3 id="periodUpcomingCount">0</h3>
+
+                    <span class="periods-stat-description">
+                        Scheduled to begin
+                    </span>
+
+                </article>
+
+
+                <article class="periods-stat-card">
+
+                    <div class="periods-stat-top">
+                        <span class="periods-stat-icon closed-icon">✓</span>
+                        <span class="periods-stat-caption">COMPLETED</span>
+                    </div>
+
+                    <p>Closed Periods</p>
+
+                    <h3 id="periodClosedCount">0</h3>
+
+                    <span class="periods-stat-description">
+                        Completed feedback cycles
+                    </span>
+
+                </article>
+
+            </section>
+
+
+            <!-- FEEDBACK SCHEDULING -->
+            <section class="periods-management-section">
+
+                <div class="periods-section-heading">
+
+                    <div>
+                        <span class="periods-eyebrow">
+                            ACADEMIC SCHEDULE
+                        </span>
+
+                        <h2>Manage Feedback Cycles</h2>
+
+                        <p>
+                            Set the right time for every academic conversation.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="periods-create-button"
+                        id="addPeriodButton"
+                    >
+                        <span>＋</span>
+                        Create New Period
+                    </button>
+
+                </div>
+
+
+                <!-- INFORMATION PANEL -->
+                <div class="periods-information">
+
+                    <div class="periods-information-icon">
+                        <span>ⓘ</span>
+                    </div>
+
+                    <div>
+                        <h4>A little note about scheduling</h4>
+
+                        <p>
+                            Only one feedback period can be active at a time.
+                            Students can submit feedback while an active
+                            period is open and within its scheduled dates.
+                        </p>
+                    </div>
+
+                    <span class="periods-information-decoration">✧</span>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div
+                    id="periodsMessage"
+                    class="form-message"
+                    role="status"
+                ></div>
+
+
+                <!-- TABLE CARD -->
+                <div class="periods-table-card">
+
+                    <div class="periods-table-heading">
+
+                        <div>
+                            <span class="periods-eyebrow">
+                                YOUR ACADEMIC TIMELINE
+                            </span>
+
+                            <h3>All Feedback Periods</h3>
+
+                            <p>
+                                Keep track of every feedback window
+                                from one place.
+                            </p>
+                        </div>
+
+                        <div class="periods-table-label">
+                            <span>✦</span>
+                            Period Directory
+                        </div>
+
+                    </div>
+
+
+                    <div class="periods-table-responsive">
+
+                        <table class="management-table periods-table">
+
+                            <thead>
+                                <tr>
+                                    <th>PERIOD DETAILS</th>
+                                    <th>START DATE</th>
+                                    <th>END DATE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="periodsTableBody">
+
+                                <tr>
+                                    <td colspan="5" class="table-empty-state">
+                                        No feedback periods created yet.
+                                        Create your first feedback period to get started.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <p>
+                    Feedback Studio <span>✦</span>
+                    Your Voice. Your Impact.
+                </p>
+
+                <p>
+                    Designed for better academic experiences ♡
+                </p>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- CREATE / EDIT PERIOD MODAL -->
+<div class="management-modal-overlay" id="periodModal">
+
+    <div class="management-modal periods-modal">
+
+        <div class="periods-modal-header">
+
+            <div>
+                <span class="periods-eyebrow">
+                    FEEDBACK SCHEDULING
+                </span>
+
+                <h2 id="periodModalTitle">
+                    Create Feedback Period
+                </h2>
+
+                <p>
+                    Set the details and submission window for this cycle.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="periods-modal-close"
+                id="closePeriodModal"
+                aria-label="Close modal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="periods-modal-intro">
+            <span>◷</span>
+            <p>
+                A well-planned feedback cycle creates room
+                for better academic conversations.
+            </p>
+        </div>
+
+
+        <form id="periodForm">
+
+            <input type="hidden" id="editPeriodId">
+
+            <div class="form-group">
+
+                <label for="periodTitle">
+                    Period Title <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="periodTitle"
+                    placeholder="e.g. Semester 5 Feedback – 2026"
+                    maxlength="150"
+                    required
+                >
+
+            </div>
+
+
+            <div class="periods-date-grid">
+
+                <div class="form-group">
+
+                    <label for="periodStartDate">
+                        Start Date <span>*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="periodStartDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="periodEndDate">
+                        End Date <span>*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="periodEndDate"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="periodDescription">
+                    Description
+                    <span class="optional-label">OPTIONAL</span>
+                </label>
+
+                <textarea
+                    id="periodDescription"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Add a short note about this feedback cycle..."
+                ></textarea>
+
+            </div>
+
+
+            <div
+                id="periodFormMessage"
+                class="form-message"
+                role="alert"
+            ></div>
+
+
+            <div class="periods-modal-actions">
+
+                <button
+                    type="button"
+                    class="periods-cancel-button"
+                    id="cancelPeriodButton"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="periods-save-button"
+                    id="savePeriodButton"
+                >
+                    <span>✦</span>
+                    Save Period
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

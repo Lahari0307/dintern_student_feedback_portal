@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Share Feedback | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">S</div>
+            <div>
+                <h3 id="sidebarName">Student Portal</h3>
+                <p>Learning Community</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span> My Subjects
+            </a>
+
+            <a href="feedback.html" class="nav-link active">
+                <span class="nav-icon">✎</span> Share Feedback
+            </a>
+
+            <a href="submissions.html" class="nav-link">
+                <span class="nav-icon">♡</span> Feedback Library
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="../change-password.html" class="nav-link">
+                <span class="nav-icon">⚙</span> Change Password
+            </a>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <p class="breadcrumb">Student Workspace / Share Feedback</p>
+                <h2>Share Feedback</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Your Learning Space</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">S</div>
+            </div>
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="feedback-hero">
+
+            <div class="feedback-hero-content">
+                <span class="welcome-label">YOUR VOICE MATTERS</span>
+
+                <h1>Help Us Make Learning Better.</h1>
+
+                <p>
+                    Every honest opinion creates an opportunity
+                    to improve teaching, learning and the overall
+                    academic experience.
+                </p>
+            </div>
+
+            <div class="feedback-hero-art">
+                <img
+                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85"
+                    alt="Students participating in a classroom discussion"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- FEEDBACK FORM -->
+        <section class="feedback-form-section">
+
+            <div class="feedback-form-heading">
+                <div>
+                    <p class="section-eyebrow">ACADEMIC EXPERIENCE</p>
+                    <h2>Let's Hear Your Thoughts</h2>
+                    <p>
+                        Please share your experience honestly.
+                        Your feedback helps us grow together.
+                    </p>
+                </div>
+
+                <div class="form-step">
+                    <span>✦</span>
+                    Thoughtful feedback matters
+                </div>
+            </div>
+
+
+            <div id="feedbackMessage" class="auth-message"></div>
+
+
+            <form id="studentFeedbackForm">
+
+                <!-- COURSE DETAILS -->
+                <div class="feedback-form-card">
+
+                    <div class="form-card-heading">
+                        <span class="form-section-icon">01</span>
+                        <div>
+                            <h3>Course Details</h3>
+                            <p>Choose the subject and faculty you want to review.</p>
+                        </div>
+                    </div>
+
+                    <div class="feedback-fields-grid">
+
+                        <div class="form-group">
+                            <label for="feedbackSubject">Subject</label>
+
+                            <select id="feedbackSubject" required>
+                                <option value="">Select your subject</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackFaculty">Faculty Member</label>
+
+                            <select id="feedbackFaculty" required disabled>
+                                <option value="">Select a subject first</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="feedback-info-note">
+                        <span>✧</span>
+                        Only subjects and faculty assigned to your semester
+                        will be available for feedback.
+                    </div>
+
+                </div>
+
+
+                <!-- RATING DETAILS -->
+                <div class="feedback-form-card">
+
+                    <div class="form-card-heading">
+                        <span class="form-section-icon">02</span>
+                        <div>
+                            <h3>Teaching & Learning Experience</h3>
+                            <p>Rate each aspect based on your classroom experience.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="rating-instructions">
+                        <span>1 = Needs Improvement</span>
+                        <span>5 = Excellent</span>
+                    </div>
+
+
+                    <div class="rating-question">
+
+                        <div>
+                            <h4>Teaching Clarity</h4>
+                            <p>How clearly are concepts explained?</p>
+                        </div>
+
+                        <select name="teaching_clarity" id="teachingClarity" required>
+                            <option value="">Rate 1–5</option>
+                            <option value="1">1 - Needs Improvement</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="3">3 - Good</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="rating-question">
+
+                        <div>
+                            <h4>Syllabus Coverage</h4>
+                            <p>Is the syllabus covered effectively?</p>
+                        </div>
+
+                        <select name="syllabus_coverage" id="syllabusCoverage" required>
+                            <option value="">Rate 1–5</option>
+                            <option value="1">1 - Needs Improvement</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="3">3 - Good</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="rating-question">
+
+                        <div>
+                            <h4>Punctuality & Time Management</h4>
+                            <p>Are classes conducted on time?</p>
+                        </div>
+
+                        <select name="punctuality" id="punctuality" required>
+                            <option value="">Rate 1–5</option>
+                            <option value="1">1 - Needs Improvement</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="3">3 - Good</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="rating-question">
+
+                        <div>
+                            <h4>Doubt Resolution</h4>
+                            <p>Are your questions and doubts addressed?</p>
+                        </div>
+
+                        <select name="doubt_resolution" id="doubtResolution" required>
+                            <option value="">Rate 1–5</option>
+                            <option value="1">1 - Needs Improvement</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="3">3 - Good</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="rating-question">
+
+                        <div>
+                            <h4>Overall Learning Experience</h4>
+                            <p>How would you rate your overall experience?</p>
+                        </div>
+
+                        <select name="overall_rating" id="overallRating" required>
+                            <option value="">Rate 1–5</option>
+                            <option value="1">1 - Needs Improvement</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="3">3 - Good</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WRITTEN FEEDBACK -->
+                <div class="feedback-form-card">
+
+                    <div class="form-card-heading">
+                        <span class="form-section-icon">03</span>
+                        <div>
+                            <h3>Your Thoughts & Suggestions</h3>
+                            <p>Share what is working well and what could improve.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="positiveFeedback">
+                            What do you appreciate about this subject or teaching?
+                        </label>
+
+                        <textarea
+                            id="positiveFeedback"
+                            name="positive_feedback"
+                            rows="3"
+                            placeholder="Share the positive aspects of your learning experience..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="improvementFeedback">
+                            What improvements would you suggest?
+                        </label>
+
+                        <textarea
+                            id="improvementFeedback"
+                            name="improvement_feedback"
+                            rows="3"
+                            placeholder="Tell us how the learning experience could be improved..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalComments">
+                            Additional Comments
+                        </label>
+
+                        <textarea
+                            id="additionalComments"
+                            name="comments"
+                            rows="4"
+                            placeholder="Anything else you'd like to share..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+<!-- ADMIN-CREATED CUSTOM QUESTIONS -->
+<div id="customFeedbackFields"></div>
+                <!-- ANONYMITY -->
+                <div class="feedback-anonymous-card">
+
+                    <div class="anonymous-icon">♡</div>
+
+                    <div class="anonymous-text">
+                        <h3>Keep My Feedback Anonymous</h3>
+
+                        <p>
+                            When enabled, your identity will be hidden
+                            from faculty in feedback reports. Administrators
+                            may retain access where required for legitimate
+                            platform and security purposes.
+                        </p>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input
+                            type="checkbox"
+                            id="anonymousFeedback"
+                            name="is_anonymous"
+                        >
+                        <span class="toggle-slider"></span>
+                    </label>
+
+                </div>
+
+
+                <!-- SUBMISSION -->
+                <div class="feedback-submit-area">
+
+                    <p>
+                        <span>✧</span>
+                        Please review your responses before submitting.
+                    </p>
+
+                    <button
+                        type="submit"
+                        class="welcome-btn feedback-submit-btn"
+                        id="submitFeedbackButton"
+                    >
+                        Submit Feedback <span>→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+            <p>Made for a better learning experience.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/student.js"></script>
+
+</body>
+</html>

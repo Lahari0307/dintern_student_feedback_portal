@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Departments & Subjects | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">A</div>
+            <div>
+                <h3 id="sidebarName">Administrator</h3>
+                <p>Portal Management</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">MANAGEMENT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span> Students
+            </a>
+
+            <a href="faculty.html" class="nav-link">
+                <span class="nav-icon">♧</span> Faculty
+            </a>
+
+            <a href="subjects.html" class="nav-link active">
+                <span class="nav-icon">▤</span> Departments & Subjects
+            </a>
+
+            <a href="assignments.html" class="nav-link">
+                <span class="nav-icon">⇄</span> Course Assignments
+            </a>
+
+            <a href="form-builder.html" class="nav-link">
+                <span class="nav-icon">✎</span> Feedback Form Builder
+            </a>
+            <a href="feedback-periods.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Feedback Periods</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span> Analytics & Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Administration / Academic Structure</p>
+                <h2>Departments & Subjects</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Administrator Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="management-hero academic-management-hero">
+
+            <div class="management-hero-content">
+
+                <span class="welcome-label">ACADEMIC STRUCTURE</span>
+
+                <h1>Organising Knowledge, Creating Possibilities.</h1>
+
+                <p>
+                    Maintain your institution's academic structure.
+                    Create departments, organise subjects and keep
+                    course information consistent across the portal.
+                </p>
+
+            </div>
+
+            <div class="management-hero-decoration">▤</div>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="management-stats-grid">
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">▤</span>
+                <div>
+                    <p>Total Departments</p>
+                    <h3 id="totalDepartments">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">✦</span>
+                <div>
+                    <p>Total Subjects</p>
+                    <h3 id="totalSubjects">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">♙</span>
+                <div>
+                    <p>Active Departments</p>
+                    <h3 id="activeDepartments">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">◷</span>
+                <div>
+                    <p>Semesters Covered</p>
+                    <h3 id="totalSemesters">—</h3>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- DEPARTMENT MANAGEMENT -->
+        <section class="management-section academic-section">
+
+            <div class="management-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">INSTITUTIONAL ORGANISATION</p>
+                    <h2>Department Directory</h2>
+                    <p>Create and maintain academic departments.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-action-btn"
+                    id="addDepartmentButton"
+                >
+                    + Add Department
+                </button>
+
+            </div>
+
+
+            <!-- DEPARTMENT SEARCH -->
+            <div class="management-toolbar">
+
+                <div class="management-search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="departmentSearch"
+                        placeholder="Search departments..."
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- DEPARTMENT CARDS -->
+            <div class="department-management-grid" id="departmentGrid">
+
+                <div class="admin-loading-state">
+                    <span>✦</span>
+                    <p>Department records will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECT MANAGEMENT -->
+        <section class="management-section academic-section">
+
+            <div class="management-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">COURSE CATALOGUE</p>
+                    <h2>Subject Directory</h2>
+                    <p>Manage subjects, subject codes and semester information.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-action-btn"
+                    id="addSubjectButton"
+                >
+                    + Add Subject
+                </button>
+
+            </div>
+
+
+            <!-- SUBJECT FILTERS -->
+            <div class="management-toolbar">
+
+                <div class="management-search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="academicSubjectSearch"
+                        placeholder="Search subject name or code..."
+                    >
+                </div>
+
+                <div class="management-filters">
+
+                    <select id="subjectDepartmentFilter">
+                        <option value="all">All Departments</option>
+                    </select>
+
+                    <select id="subjectSemesterFilter">
+                        <option value="all">All Semesters</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBJECT TABLE -->
+            <div class="management-table-wrapper">
+
+                <table class="management-table">
+
+                    <thead>
+                        <tr>
+                            <th>SUBJECT</th>
+                            <th>SUBJECT CODE</th>
+                            <th>DEPARTMENT</th>
+                            <th>SEMESTER</th>
+                            <th>FACULTY ASSIGNMENTS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="academicSubjectsTableBody">
+
+                        <tr>
+                            <td colspan="6">
+                                Subject records will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="management-pagination">
+
+                <p id="academicSubjectPaginationInfo">
+                    Showing subject records
+                </p>
+
+                <div>
+
+                    <button type="button" id="academicSubjectPreviousPage" disabled>
+                        ← Previous
+                    </button>
+
+                    <button type="button" id="academicSubjectNextPage" disabled>
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT DEPARTMENT MODAL -->
+        <div class="management-modal-overlay" id="departmentModal">
+
+            <div class="management-modal">
+
+                <button
+                    type="button"
+                    class="management-modal-close"
+                    id="closeDepartmentModal"
+                >
+                    ×
+                </button>
+
+                <p class="section-eyebrow">DEPARTMENT DIRECTORY</p>
+
+                <h2 id="departmentModalTitle">Add Department</h2>
+
+                <form id="departmentForm">
+
+                    <input type="hidden" id="editDepartmentId">
+
+                    <div class="form-group">
+                        <label for="departmentName">Department Name</label>
+
+                        <input
+                            type="text"
+                            id="departmentName"
+                            placeholder="Example: Computer Science and Engineering"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="departmentCode">Department Code</label>
+
+                        <input
+                            type="text"
+                            id="departmentCode"
+                            placeholder="Example: CSE"
+                            required
+                        >
+                    </div>
+
+                    <div id="departmentFormMessage" class="auth-message"></div>
+
+                    <div class="management-modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-action-btn"
+                            id="cancelDepartmentModal"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-action-btn"
+                            id="saveDepartmentButton"
+                        >
+                            Save Department
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD / EDIT SUBJECT MODAL -->
+        <div class="management-modal-overlay" id="academicSubjectModal">
+
+            <div class="management-modal">
+
+                <button
+                    type="button"
+                    class="management-modal-close"
+                    id="closeAcademicSubjectModal"
+                >
+                    ×
+                </button>
+
+                <p class="section-eyebrow">SUBJECT CATALOGUE</p>
+
+                <h2 id="academicSubjectModalTitle">Add Subject</h2>
+
+                <form id="academicSubjectForm">
+
+                    <input type="hidden" id="editAcademicSubjectId">
+
+                    <div class="management-form-grid">
+
+                        <div class="form-group">
+                            <label for="academicSubjectName">Subject Name</label>
+
+                            <input
+                                type="text"
+                                id="academicSubjectName"
+                                placeholder="Enter subject name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="academicSubjectCode">Subject Code</label>
+
+                            <input
+                                type="text"
+                                id="academicSubjectCode"
+                                placeholder="Enter subject code"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="academicSubjectDepartment">Department</label>
+
+                            <select id="academicSubjectDepartment" required>
+                                <option value="">Select department</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="academicSubjectSemester">Semester</label>
+
+                            <select id="academicSubjectSemester" required>
+                                <option value="">Select semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div id="academicSubjectFormMessage" class="auth-message"></div>
+
+                    <div class="management-modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-action-btn"
+                            id="cancelAcademicSubjectModal"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-action-btn"
+                            id="saveAcademicSubjectButton"
+                        >
+                            Save Subject
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Administration Workspace</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

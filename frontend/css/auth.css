@@ -1,0 +1,463 @@
+
+/* =========================================
+   FEEDBACK STUDIO — AUTHENTICATION STYLES
+   Elegant Rose • Berry • Plum Theme
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+/* =========================================
+   ROOT VARIABLES
+========================================= */
+
+:root {
+    --navy: #49354D;
+    --blue: #963D70;
+    --sky: #F5DCE7;
+    --light-blue: #FFF8FB;
+    --white: #FFFFFF;
+    --text: #49354D;
+    --muted: #978493;
+    --border: #EADCE5;
+    --shadow: 0 20px 60px rgba(91, 48, 78, 0.12);
+
+    --blush: #F5DCE7;
+    --berry: #C66B91;
+    --fuchsia: #963D70;
+    --plum: #49354D;
+}
+
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light-blue);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   MAIN AUTHENTICATION LAYOUT
+========================================= */
+
+.auth-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    padding: 22px;
+    gap: 22px;
+}
+
+
+/* =========================================
+   LEFT VISUAL PANEL
+========================================= */
+
+.auth-visual {
+    position: relative;
+    min-height: 650px;
+    border-radius: 25px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(91, 35, 73, 0.40),
+            rgba(135, 53, 102, 0.58),
+            rgba(48, 34, 66, 0.78)
+        ),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=90')
+        center / cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 55px;
+    color: white;
+}
+
+
+/* =========================================
+   LEFT PANEL CONTENT
+========================================= */
+
+.visual-content {
+    max-width: 650px;
+    width: 100%;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* SMALL TAG */
+
+.visual-tag {
+    display: inline-block;
+    padding: 9px 18px;
+
+    border: 1px solid rgba(255, 235, 245, 0.45);
+    background: rgba(255, 231, 242, 0.15);
+
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+
+    color: #FFF5FA;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+
+    margin-bottom: 30px;
+}
+
+
+/* MAIN HEADING — CORINTHIA */
+
+.visual-content h1 {
+    font-family: 'Corinthia', cursive;
+    font-size: clamp(58px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: 0;
+
+    color: #FFFAFD;
+    margin-bottom: 20px;
+}
+
+
+/* SUPPORTING DESCRIPTION — ITALIC CORMORANT */
+
+.visual-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2vw, 25px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.65;
+
+    color: #FFF0F6;
+
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   RIGHT LOGIN PANEL
+========================================= */
+
+.auth-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+}
+
+
+/* LOGIN CARD */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+
+    background: var(--white);
+
+    padding: 42px;
+
+    border: 1px solid rgba(234, 220, 229, 0.8);
+    border-radius: 23px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* BRAND NAME */
+
+.brand {
+    color: var(--plum);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 38px;
+}
+
+.brand span {
+    color: var(--berry);
+}
+
+
+/* EYEBROW TEXT */
+
+.auth-eyebrow {
+    color: var(--fuchsia);
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+
+/* LOGIN TITLE */
+
+.auth-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: var(--plum);
+
+    font-size: 36px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+}
+
+
+/* DESCRIPTION */
+
+.auth-description {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    padding: 15px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    background: #FFFBFD;
+    color: var(--text);
+
+    transition: 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--berry);
+
+    box-shadow: 0 0 0 3px rgba(198, 107, 145, 0.12);
+}
+
+
+/* =========================================
+   FORM LINKS
+========================================= */
+
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+
+    margin: 4px 0 24px;
+}
+
+.auth-link {
+    color: var(--fuchsia);
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.primary-btn {
+    width: 100%;
+
+    border: none;
+    border-radius: 11px;
+
+    padding: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #873D6B,
+        #C66B91,
+        #963D70
+    );
+
+    color: white;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(135, 61, 107, 0.20);
+
+    transition: 0.25s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 25px rgba(135, 61, 107, 0.25);
+}
+
+.primary-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.auth-footer {
+    margin-top: 26px;
+
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+========================================= */
+
+.auth-message {
+    display: none;
+
+    margin-bottom: 18px;
+    padding: 12px 14px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-message.error {
+    display: block;
+
+    color: #A33D4A;
+    background: #FFF0F1;
+}
+
+.auth-message.success {
+    display: block;
+
+    color: #286D50;
+    background: #EAF8F0;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        min-height: 360px;
+        padding: 35px 25px;
+    }
+
+    .visual-content h1 {
+        font-size: 64px;
+    }
+
+    .auth-panel {
+        padding: 20px 10px;
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 520px) {
+
+    .auth-layout {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .auth-visual {
+        min-height: 300px;
+        padding: 25px 18px;
+    }
+
+    .visual-content h1 {
+        font-size: 55px;
+    }
+
+    .visual-content p {
+        font-size: 19px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h2 {
+        font-size: 30px;
+    }
+
+    .brand {
+        margin-bottom: 28px;
+    }
+}

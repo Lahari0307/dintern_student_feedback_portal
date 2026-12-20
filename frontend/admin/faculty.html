@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Faculty | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">A</div>
+            <div>
+                <h3 id="sidebarName">Administrator</h3>
+                <p>Portal Management</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">MANAGEMENT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span class="nav-icon">♙</span> Students
+            </a>
+
+            <a href="faculty.html" class="nav-link active">
+                <span class="nav-icon">♧</span> Faculty
+            </a>
+
+            <a href="subjects.html" class="nav-link">
+                <span class="nav-icon">▤</span> Departments & Subjects
+            </a>
+
+            <a href="assignments.html" class="nav-link">
+                <span class="nav-icon">⇄</span> Course Assignments
+            </a>
+
+            <a href="form-builder.html" class="nav-link">
+                <span class="nav-icon">✎</span> Feedback Form Builder
+            </a>
+            <a href="feedback-periods.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Feedback Periods</span>
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span> Analytics & Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Administration / Faculty</p>
+                <h2>Faculty Management</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Administrator Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="management-hero faculty-management-hero">
+
+            <div class="management-hero-content">
+
+                <span class="welcome-label">FACULTY DIRECTORY</span>
+
+                <h1>Empowering Those Who Inspire.</h1>
+
+                <p>
+                    Maintain an organised faculty directory, manage
+                    academic profiles and keep track of teaching
+                    assignments across your institution.
+                </p>
+
+            </div>
+
+            <div class="management-hero-decoration">♧</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="management-stats-grid">
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">♧</span>
+                <div>
+                    <p>Total Faculty</p>
+                    <h3 id="facultyTotalCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">✦</span>
+                <div>
+                    <p>Active Faculty</p>
+                    <h3 id="facultyActiveCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">◷</span>
+                <div>
+                    <p>Inactive Faculty</p>
+                    <h3 id="facultyInactiveCount">—</h3>
+                </div>
+            </article>
+
+            <article class="management-stat-card">
+                <span class="management-stat-icon">▤</span>
+                <div>
+                    <p>Departments</p>
+                    <h3 id="facultyDepartmentCount">—</h3>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- FACULTY DIRECTORY -->
+        <section class="management-section">
+
+            <div class="management-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">TEACHING COMMUNITY</p>
+                    <h2>Faculty Directory</h2>
+                    <p>Manage faculty profiles and academic information.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-action-btn"
+                    id="addFacultyButton"
+                >
+                    + Add Faculty
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH & FILTERS -->
+            <div class="management-toolbar">
+
+                <div class="management-search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="facultySearch"
+                        placeholder="Search faculty name, ID or email..."
+                    >
+                </div>
+
+                <div class="management-filters">
+
+                    <select id="facultyDepartmentFilter">
+                        <option value="all">All Departments</option>
+                    </select>
+
+                    <select id="facultyDesignationFilter">
+                        <option value="all">All Designations</option>
+                        <option value="Professor">Professor</option>
+                        <option value="Associate Professor">Associate Professor</option>
+                        <option value="Assistant Professor">Assistant Professor</option>
+                        <option value="Lecturer">Lecturer</option>
+                    </select>
+
+                    <select id="facultyStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="management-table-wrapper">
+
+                <table class="management-table">
+
+                    <thead>
+                        <tr>
+                            <th>FACULTY MEMBER</th>
+                            <th>EMPLOYEE ID</th>
+                            <th>DEPARTMENT</th>
+                            <th>DESIGNATION</th>
+                            <th>EMAIL</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="facultyTableBody">
+
+                        <tr>
+                            <td colspan="7">
+                                Faculty records will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="management-pagination">
+
+                <p id="facultyPaginationInfo">
+                    Showing faculty records
+                </p>
+
+                <div>
+
+                    <button type="button" id="facultyPreviousPage" disabled>
+                        ← Previous
+                    </button>
+
+                    <button type="button" id="facultyNextPage" disabled>
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT FACULTY MODAL -->
+        <div class="management-modal-overlay" id="facultyModal">
+
+            <div class="management-modal">
+
+                <button
+                    type="button"
+                    class="management-modal-close"
+                    id="closeFacultyModal"
+                >
+                    ×
+                </button>
+
+                <p class="section-eyebrow">FACULTY DIRECTORY</p>
+
+                <h2 id="facultyModalTitle">Add Faculty Member</h2>
+
+                <p class="modal-description">
+                    Enter faculty profile and academic details.
+                </p>
+
+                <form id="facultyForm">
+
+                    <input type="hidden" id="editFacultyId">
+
+                    <div class="management-form-grid">
+
+                        <div class="form-group">
+                            <label for="facultyFullName">Full Name</label>
+                            <input
+                                type="text"
+                                id="facultyFullName"
+                                placeholder="Enter faculty name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facultyEmployeeId">Employee ID</label>
+                            <input
+                                type="text"
+                                id="facultyEmployeeId"
+                                placeholder="Enter employee ID"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facultyEmail">College Email</label>
+                            <input
+                                type="email"
+                                id="facultyEmail"
+                                placeholder="Enter faculty email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facultyDepartment">Department</label>
+                            <select id="facultyDepartment" required>
+                                <option value="">Select department</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facultyDesignation">Designation</label>
+                            <select id="facultyDesignation" required>
+                                <option value="">Select designation</option>
+                                <option value="Professor">Professor</option>
+                                <option value="Associate Professor">Associate Professor</option>
+                                <option value="Assistant Professor">Assistant Professor</option>
+                                <option value="Lecturer">Lecturer</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div id="facultyFormMessage" class="auth-message"></div>
+
+                    <div class="management-modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-action-btn"
+                            id="cancelFacultyModal"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-action-btn"
+                            id="saveFacultyButton"
+                        >
+                            Save Faculty
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- FACULTY DETAILS MODAL -->
+        <div class="management-modal-overlay" id="facultyDetailsModal">
+
+            <div class="management-modal">
+
+                <button
+                    type="button"
+                    class="management-modal-close"
+                    id="closeFacultyDetailsModal"
+                >
+                    ×
+                </button>
+
+                <p class="section-eyebrow">FACULTY PROFILE</p>
+
+                <h2>Faculty Information</h2>
+
+                <div id="facultyDetailsContent"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Administration Workspace</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

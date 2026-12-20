@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback Insights | Feedback Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            Feedback<span>Studio.</span>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">F</div>
+            <div>
+                <h3 id="sidebarName">Faculty Member</h3>
+                <p>Faculty Workspace</p>
+            </div>
+        </div>
+
+        <p class="nav-heading">FACULTY SPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Overview
+            </a>
+
+            <a href="insights.html" class="nav-link active">
+                <span class="nav-icon">▥</span> Feedback Insights
+            </a>
+
+            <a href="../change-password.html" class="nav-link">
+                <span class="nav-icon">♙</span> Change Password
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-link logout-link" id="logoutButton">
+                <span class="nav-icon">↪</span> Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="breadcrumb">Faculty Workspace / Feedback Insights</p>
+                <h2>Feedback Insights</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <span>✧</span>
+                    <span id="currentDate">Your Academic Workspace</span>
+                </div>
+
+                <div class="topbar-avatar" id="topbarAvatar">F</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="management-hero faculty-insights-hero">
+
+            <div class="management-hero-content">
+
+                <span class="welcome-label">YOUR TEACHING JOURNEY</span>
+
+                <h1>Listen, Reflect, Evolve.</h1>
+
+                <p>
+                    Explore the experiences shared by your students.
+                    Understand your teaching strengths and identify
+                    meaningful opportunities for improvement.
+                </p>
+
+            </div>
+
+            <div class="management-hero-decoration">✦</div>
+
+        </section>
+
+
+        <!-- FILTER PANEL -->
+        <section class="analytics-filter-panel faculty-insights-filters">
+
+            <div>
+                <p class="section-eyebrow">PERSONALISED OVERVIEW</p>
+                <h2>Explore Your Feedback</h2>
+            </div>
+
+            <div class="analytics-filter-controls">
+
+                <select id="facultyInsightSubject">
+                    <option value="all">All Assigned Subjects</option>
+                </select>
+
+                <select id="facultyInsightSemester">
+                    <option value="all">All Semesters</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+
+                <select id="facultyInsightAcademicYear">
+                    <option value="all">All Academic Years</option>
+                </select>
+
+                <button
+                    type="button"
+                    class="primary-action-btn"
+                    id="applyFacultyInsightFilters"
+                >
+                    Apply
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="management-stats-grid">
+
+            <article class="management-stat-card">
+
+                <span class="management-stat-icon">☆</span>
+
+                <div>
+                    <p>Overall Rating</p>
+                    <h3 id="insightOverallRating">—</h3>
+                </div>
+
+            </article>
+
+
+            <article class="management-stat-card">
+
+                <span class="management-stat-icon">▤</span>
+
+                <div>
+                    <p>Total Responses</p>
+                    <h3 id="insightResponseCount">—</h3>
+                </div>
+
+            </article>
+
+
+            <article class="management-stat-card">
+
+                <span class="management-stat-icon">♧</span>
+
+                <div>
+                    <p>Subjects Evaluated</p>
+                    <h3 id="insightSubjectsCount">—</h3>
+                </div>
+
+            </article>
+
+
+            <article class="management-stat-card">
+
+                <span class="management-stat-icon">✦</span>
+
+                <div>
+                    <p>Positive Responses</p>
+                    <h3 id="insightPositiveRate">—</h3>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- INSIGHT CONTENT -->
+        <section class="analytics-content-grid">
+
+
+            <!-- RATING TREND -->
+            <article class="analytics-card analytics-large-card">
+
+                <div class="analytics-card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">YOUR PROGRESS</p>
+                        <h2>Rating Trends</h2>
+
+                        <p>
+                            Understand how student ratings change
+                            across feedback periods.
+                        </p>
+                    </div>
+
+                    <span class="analytics-card-icon">↗</span>
+
+                </div>
+
+                <div class="analytics-chart-area">
+
+                    <canvas
+                        id="facultyRatingTrendChart"
+                        aria-label="Faculty rating trends"
+                        role="img"
+                    ></canvas>
+
+                    <p class="chart-empty-message" id="facultyRatingTrendEmpty">
+                        Rating trends will appear here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- CRITERIA PERFORMANCE -->
+            <article class="analytics-card">
+
+                <div class="analytics-card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">TEACHING DIMENSIONS</p>
+                        <h2>Criteria Performance</h2>
+
+                        <p>
+                            See how students rate different aspects
+                            of your teaching.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="facultyCriteriaPerformance"
+                    class="criteria-analytics-list"
+                >
+
+                    <p class="analytics-placeholder">
+                        Teaching criteria ratings will appear here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- SUBJECT COMPARISON -->
+            <article class="analytics-card analytics-large-card">
+
+                <div class="analytics-card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">SUBJECT-WISE ANALYSIS</p>
+                        <h2>Subject Rating Comparison</h2>
+
+                        <p>
+                            Compare aggregated feedback across
+                            your assigned subjects.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="analytics-chart-area">
+
+                    <canvas
+                        id="facultySubjectComparisonChart"
+                        aria-label="Subject rating comparison"
+                        role="img"
+                    ></canvas>
+
+                    <p class="chart-empty-message" id="facultySubjectComparisonEmpty">
+                        Subject comparisons will appear here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- DEPARTMENT COMPARISON -->
+            <article class="analytics-card">
+
+                <div class="analytics-card-heading">
+
+                    <div>
+                        <p class="section-eyebrow">INSTITUTIONAL CONTEXT</p>
+                        <h2>Department Comparison</h2>
+
+                        <p>
+                            Compare your aggregated rating with
+                            the department average.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="faculty-department-comparison">
+
+                    <div class="comparison-rating-item">
+
+                        <div>
+                            <span>Your Average</span>
+                            <strong id="facultyPersonalAverage">—</strong>
+                        </div>
+
+                        <div class="comparison-track">
+                            <div
+                                class="comparison-fill personal-comparison-fill"
+                                id="facultyPersonalAverageBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="comparison-rating-item">
+
+                        <div>
+                            <span>Department Average</span>
+                            <strong id="facultyDepartmentAverage">—</strong>
+                        </div>
+
+                        <div class="comparison-track">
+                            <div
+                                class="comparison-fill department-comparison-fill"
+                                id="facultyDepartmentAverageBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="comparison-insight" id="facultyDepartmentInsight">
+
+                        <span>✦</span>
+
+                        <p>
+                            Your department comparison will appear
+                            when sufficient feedback data is available.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- STUDENT COMMENTS -->
+        <section class="management-section faculty-comments-section">
+
+            <div class="management-section-heading">
+
+                <div>
+                    <p class="section-eyebrow">STUDENT VOICES</p>
+                    <h2>Anonymous Student Comments</h2>
+
+                    <p>
+                        Read constructive feedback shared by students.
+                        Individual student identities are not displayed.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- COMMENT FILTERS -->
+            <div class="management-toolbar">
+
+                <div class="management-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="facultyCommentSearch"
+                        placeholder="Search feedback comments..."
+                    >
+
+                </div>
+
+                <div class="management-filters">
+
+                    <select id="facultyCommentSubjectFilter">
+                        <option value="all">All Subjects</option>
+                    </select>
+
+                    <select id="facultyCommentTypeFilter">
+                        <option value="all">All Comments</option>
+                        <option value="positive">Appreciation</option>
+                        <option value="improvement">Suggestions</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMMENTS LIST -->
+            <div
+                id="facultyAnonymousComments"
+                class="faculty-anonymous-comments"
+            >
+
+                <div class="empty-state">
+                    <span>♡</span>
+
+                    <p>
+                        Anonymous student comments will appear here
+                        when feedback is submitted.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            <div class="management-pagination">
+
+                <p id="facultyCommentPaginationInfo">
+                    Showing feedback comments
+                </p>
+
+                <div>
+
+                    <button
+                        type="button"
+                        id="facultyCommentPreviousPage"
+                        disabled
+                    >
+                        ← Previous
+                    </button>
+
+                    <button
+                        type="button"
+                        id="facultyCommentNextPage"
+                        disabled
+                    >
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REFLECTION CARD -->
+        <section class="report-export-section faculty-reflection-section">
+
+            <div class="report-export-content">
+
+                <p class="section-eyebrow">CONTINUOUS IMPROVEMENT</p>
+
+                <h2>Small Insights. Meaningful Changes.</h2>
+
+                <p>
+                    Use student perspectives as a guide to refine
+                    classroom experiences, strengthen communication
+                    and encourage better learning outcomes.
+                </p>
+
+            </div>
+
+            <div class="report-export-decoration">♡</div>
+
+        </section>
+
+
+        <div id="facultyInsightsMessage" class="auth-message"></div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>Feedback Studio <span>✦</span> Your Voice. Your Impact.</p>
+
+            <p>Faculty Workspace</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/faculty.js"></script>
+
+</body>
+</html>
