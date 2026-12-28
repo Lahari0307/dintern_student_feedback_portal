@@ -7,6 +7,7 @@ const API_BASE = "/api";
 
 let currentStudent = null;
 let allSubjects = [];
+let availableSubjects = [];
 let allSubmissions = [];
 let filteredSubmissions = [];
 let currentLibraryPage = 1;
@@ -66,6 +67,9 @@ function showMessage(element, message, type = "error") {
 
     element.textContent = message;
     element.className = `auth-message ${type}`;
+    element.style.display = "block";
+    element.setAttribute("role", type === "success" ? "status" : "alert");
+    element.setAttribute("aria-live", "polite");
 }
 
 function formatDate(dateValue) {
@@ -301,6 +305,9 @@ async function loadSubjectsPage() {
         updateSubjectSummary(allSubjects);
         renderSubjects(allSubjects);
         initializeSubjectFilters();
+        initializeSubjectViews();
+
+        await loadAvailableSubjects();
 
     } catch (error) {
         console.error("Subjects loading:", error);
@@ -314,6 +321,128 @@ async function loadSubjectsPage() {
             `;
         }
     }
+}
+
+async function loadAvailableSubjects() {
+    const container = getElement("availableSubjectsGrid");
+    if (!container) return;
+
+    try {
+        const data = await apiRequest("/student/available-subjects");
+        availableSubjects = data.subjects || [];
+        renderAvailableSubjects();
+    } catch (error) {
+        console.error("Available subjects loading:", error);
+        container.innerHTML = `
+            <div class="subjects-loading">
+                <span>♡</span>
+                <p>Unable to load available subjects. Please try again later.</p>
+            </div>
+        `;
+    }
+}
+
+function renderAvailableSubjects() {
+    const container = getElement("availableSubjectsGrid");
+    if (!container) return;
+
+    if (!availableSubjects.length) {
+        container.innerHTML = `
+            <div class="subjects-loading">
+                <span>✦</span>
+                <p>You're all caught up! No additional subjects are currently available for your department and semester.</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = availableSubjects.map(subject => `
+        <article class="subject-card">
+            <div class="subject-card-top">
+                <div class="subject-card-icon">✧</div>
+                <span class="subject-status pending">Available</span>
+            </div>
+            <h3>${escapeHTML(subject.subject_name)}</h3>
+            <p>Subject Code: ${escapeHTML(subject.subject_code || "—")}</p>
+            <p>Faculty: ${escapeHTML(subject.faculty_name || "Not assigned")}</p>
+            <div class="subject-card-footer">
+                <span>${subject.semester ? `Semester ${escapeHTML(subject.semester)}` : ""}</span>
+                <button
+                    type="button"
+                    class="enroll-subject-btn"
+                    data-enroll-subject="${Number(subject.subject_id)}"
+                >Enroll Now ✧</button>
+            </div>
+        </article>
+    `).join("");
+
+    container.querySelectorAll("[data-enroll-subject]").forEach(button => {
+        button.addEventListener("click", () => {
+            enrollInSubject(Number(button.dataset.enrollSubject), button);
+        });
+    });
+}
+
+async function enrollInSubject(subjectId, button) {
+    if (!subjectId || !button || button.disabled) return;
+
+    button.disabled = true;
+    button.textContent = "Enrolling...";
+
+    try {
+        const result = await apiRequest("/student/enroll", {
+            method: "POST",
+            body: JSON.stringify({ subject_id: subjectId })
+        });
+
+        button.textContent = "Enrolled ✓";
+
+        await loadSubjectsPage();
+        showSubjectView("enrolled");
+
+        if (typeof showToast === "function") {
+            showToast(result.message || "Subject enrolled successfully!");
+        } else {
+            alert(result.message || "Subject enrolled successfully!");
+        }
+
+    } catch (error) {
+        console.error("Subject enrollment:", error);
+        button.disabled = false;
+        button.textContent = "Enroll Now ✧";
+        alert(error.message || "Unable to enroll in this subject. Please try again.");
+    }
+}
+
+function showSubjectView(view) {
+    const enrolledView = getElement("enrolledSubjectsView");
+    const exploreView = getElement("exploreSubjectsView");
+
+    if (!enrolledView || !exploreView) return;
+
+    enrolledView.hidden = view !== "enrolled";
+    exploreView.hidden = view !== "explore";
+
+    document.querySelectorAll("[data-subject-view]").forEach(tab => {
+        const active = tab.dataset.subjectView === view;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+    });
+}
+
+function initializeSubjectViews() {
+    const tabs = document.querySelectorAll("[data-subject-view]");
+
+    tabs.forEach(tab => {
+        if (tab.dataset.viewBound === "true") return;
+
+        tab.dataset.viewBound = "true";
+        tab.addEventListener("click", () => {
+            showSubjectView(tab.dataset.subjectView);
+        });
+    });
+
+    showSubjectView("enrolled");
 }
 
 function updateSubjectSummary(subjects) {
@@ -347,7 +476,7 @@ function renderSubjects(subjects) {
                 <div class="subject-card-top">
                     <div class="subject-card-icon">✧</div>
                     <span class="subject-status ${submitted ? "submitted" : "pending"}">
-                        ${submitted ? "Submitted" : "Pending"}
+                        ${submitted ? "Submitted" : "Feedback Pending"}
                     </span>
                 </div>
 
@@ -551,27 +680,32 @@ async function submitStudentFeedback(event) {
             body: JSON.stringify(payload)
         });
 
+        // Clear the completed form and refresh the available subjects.
+        form.reset();
+
+        await loadFeedbackSubjects();
+        updateSelectedFaculty();
+
+        // Refresh the visible confirmation after the subject list reloads.
         showMessage(
             message,
             data.message || "Your feedback has been submitted successfully!",
             "success"
         );
 
-        const submittedSubject = allSubjects.find(subject =>
-            String(getSubjectId(subject)) === String(subjectId)
-        );
-
-        if (submittedSubject) {
-            submittedSubject.feedback_status = "submitted";
-        }
-
-        form.reset();
-        updateSelectedFaculty();
         updateSubjectSummary(allSubjects);
-        await loadFeedbackSubjects();
+
+        message?.setAttribute("role", "status");
+        message?.setAttribute("aria-live", "polite");
+
+        message?.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
 
     } catch (error) {
         showMessage(message, error.message);
+        message?.setAttribute("role", "alert");
 
     } finally {
         if (button) {

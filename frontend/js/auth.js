@@ -1,3 +1,5 @@
+const AUTH_API = "/api";
+
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
@@ -87,7 +89,7 @@ async function loadRegistrationDepartments() {
     }
 }
 
-loadRegistrationDepartments();s
+loadRegistrationDepartments();
 
     // Show fields according to selected role
     roleSelect.addEventListener("change", () => {
@@ -222,7 +224,7 @@ if (!departmentSelect.value) {
    FEEDBACK STUDIO — OTP & PASSWORD AUTHENTICATION
 ========================================================= */
 
-const AUTH_API = "/api";
+
 
 async function authRequest(endpoint, options = {}) {
     const response = await fetch(`${AUTH_API}${endpoint}`, {

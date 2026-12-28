@@ -3,8 +3,8 @@ const createAdminRouter = require("./adminRoutes");
 const createStudentRouter = require("./studentRoutes");
 const initializeAcademicSchema = require("./academicSchema");
 const crypto = require("crypto");
-const { sendOTPEmail } = require("./emailService");
 require("dotenv").config();
+const { sendOTPEmail } = require("./emailService");
 
 const express = require("express");
 const cors = require("cors");

@@ -1870,18 +1870,70 @@ async function loadAdminAssignments() {
 }
 
 function populateAssignmentOptions() {
+    const departmentSelect = document.getElementById("assignmentDepartment");
+    const departmentFilter = document.getElementById("assignmentDepartmentFilter");
+
+    if (departmentSelect) {
+        const selected = departmentSelect.value;
+
+        departmentSelect.innerHTML = `
+            <option value="">Select department</option>
+            ${assignmentDepartments.map(d => `
+                <option value="${d.id}">${escapeAdminHTML(d.department_name)}</option>
+            `).join("")}
+        `;
+
+        departmentSelect.value = selected;
+    }
+
+    if (departmentFilter) {
+        const selected = departmentFilter.value || "all";
+
+        departmentFilter.innerHTML = `
+            <option value="all">All Departments</option>
+            ${assignmentDepartments.map(d => `
+                <option value="${d.id}">${escapeAdminHTML(d.department_name)}</option>
+            `).join("")}
+        `;
+
+        departmentFilter.value = selected;
+    }
+
+    updateAssignmentDependentOptions();
+}
+
+function updateAssignmentDependentOptions() {
+    const departmentId = document.getElementById("assignmentDepartment")?.value || "";
     const subjectSelect = document.getElementById("assignmentSubject");
     const facultySelect = document.getElementById("assignmentFaculty");
-    const departmentFilter =
-        document.getElementById("assignmentDepartmentFilter");
+
+    const subjectsHaveDepartment = assignmentSubjects.some(
+        item => item.department_id !== undefined && item.department_id !== null
+    );
+
+    const facultyHaveDepartment = assignmentFaculty.some(
+        item => item.department_id !== undefined && item.department_id !== null
+    );
+
+    const subjects = departmentId
+        ? (subjectsHaveDepartment
+            ? assignmentSubjects.filter(item => String(item.department_id) === String(departmentId))
+            : assignmentSubjects)
+        : [];
+
+    const faculty = departmentId
+        ? (facultyHaveDepartment
+            ? assignmentFaculty.filter(item => String(item.department_id) === String(departmentId))
+            : assignmentFaculty)
+        : [];
 
     if (subjectSelect) {
         subjectSelect.innerHTML = `
-            <option value="">Select subject</option>
-            ${assignmentSubjects.map(subject => `
-                <option value="${subject.id}">
-                    ${escapeAdminHTML(subject.subject_code)} —
-                    ${escapeAdminHTML(subject.subject_name)}
+            <option value="">${departmentId ? "Select subject" : "Select department first"}</option>
+            ${subjects.map(item => `
+                <option value="${item.id}">
+                    ${escapeAdminHTML(item.subject_code || "")} —
+                    ${escapeAdminHTML(item.subject_name || "")}
                 </option>
             `).join("")}
         `;
@@ -1889,29 +1941,14 @@ function populateAssignmentOptions() {
 
     if (facultySelect) {
         facultySelect.innerHTML = `
-            <option value="">Select faculty</option>
-            ${assignmentFaculty.map(faculty => `
-                <option value="${faculty.id}">
-                    ${escapeAdminHTML(faculty.full_name)} —
-                    ${escapeAdminHTML(faculty.employee_id)}
+            <option value="">${departmentId ? "Select faculty" : "Select department first"}</option>
+            ${faculty.map(item => `
+                <option value="${item.id}">
+                    ${escapeAdminHTML(item.full_name || "")} —
+                    ${escapeAdminHTML(item.employee_id || "")}
                 </option>
             `).join("")}
         `;
-    }
-
-    if (departmentFilter) {
-        const selected = departmentFilter.value;
-
-        departmentFilter.innerHTML = `
-            <option value="">All Departments</option>
-            ${assignmentDepartments.map(department => `
-                <option value="${department.id}">
-                    ${escapeAdminHTML(department.department_name)}
-                </option>
-            `).join("")}
-        `;
-
-        departmentFilter.value = selected;
     }
 }
 
@@ -2057,6 +2094,12 @@ function editAdminAssignment(id) {
 
     document.getElementById("editAssignmentId").value = assignment.id;
 
+    const departmentSelect = document.getElementById("assignmentDepartment");
+    if (departmentSelect) {
+        departmentSelect.value = assignment.department_id || "";
+        populateAssignmentOptions();
+    }
+
     document.getElementById("assignmentSubject").value =
         assignment.subject_id || "";
 
@@ -2115,6 +2158,12 @@ document.addEventListener("DOMContentLoaded", () => {
         ?.addEventListener("click", () => {
             document.getElementById("assignmentForm")?.reset();
 
+            const departmentSelect = document.getElementById("assignmentDepartment");
+            if (departmentSelect) {
+                departmentSelect.value = "";
+                populateAssignmentOptions();
+            }
+
             document.getElementById("editAssignmentId").value = "";
 
             const title = document.getElementById("assignmentModalTitle");
@@ -2126,6 +2175,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("assignmentForm")
         ?.addEventListener("submit", saveAdminAssignment);
+
+    document.getElementById("assignmentDepartment")
+        ?.addEventListener("change", updateAssignmentDependentOptions);
 
     [
         "assignmentDepartmentFilter",

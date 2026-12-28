@@ -33,6 +33,29 @@ module.exports = function createStudentRouter(
     `);
 
     /* -----------------------------------------------------
+       STUDENT SUBJECT ENROLLMENT
+    ----------------------------------------------------- */
+
+    db.exec(`
+        CREATE TABLE IF NOT EXISTS student_subjects (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            student_id INTEGER NOT NULL,
+            subject_id INTEGER NOT NULL,
+            enrolled_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(student_id, subject_id),
+            FOREIGN KEY (student_id) REFERENCES students(user_id) ON DELETE CASCADE,
+            FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+        );
+
+        INSERT OR IGNORE INTO student_subjects (student_id, subject_id)
+        SELECT st.user_id, ca.subject_id
+        FROM students st
+        JOIN course_assignments ca ON ca.semester = st.semester
+        JOIN subjects sub ON sub.id = ca.subject_id
+                         AND sub.department_id = st.department_id;
+    `);
+
+    /* -----------------------------------------------------
        COMMON HELPERS
     ----------------------------------------------------- */
 
@@ -89,6 +112,9 @@ module.exports = function createStudentRouter(
             FROM course_assignments ca
             JOIN subjects s ON s.id = ca.subject_id
             JOIN faculty f ON f.id = ca.faculty_id
+            JOIN student_subjects ss
+              ON ss.subject_id = s.id
+             AND ss.student_id = ?
             LEFT JOIN departments d ON d.id = s.department_id
             WHERE s.department_id = ?
               AND ca.semester = ?
@@ -96,6 +122,7 @@ module.exports = function createStudentRouter(
         `).all(
             student.user_id,
             period?.id || -1,
+            student.user_id,
             student.department_id,
             student.semester
         );
@@ -211,6 +238,110 @@ module.exports = function createStudentRouter(
 
             res.status(500).json({
                 message: "Unable to load assigned subjects."
+            });
+        }
+    });
+
+    /* -----------------------------------------------------
+       EXPLORE AVAILABLE SUBJECTS
+       GET /api/student/available-subjects
+    ----------------------------------------------------- */
+
+    router.get("/available-subjects", (req, res) => {
+        try {
+            const student = getStudentOrRespond(req, res);
+            if (!student) return;
+
+            const subjects = db.prepare(`
+                SELECT
+                    s.id AS subject_id,
+                    s.subject_code,
+                    s.subject_name,
+                    s.semester,
+                    d.department_name,
+                    f.full_name AS faculty_name,
+                    ca.academic_year
+                FROM course_assignments ca
+                JOIN subjects s ON s.id = ca.subject_id
+                JOIN faculty f ON f.id = ca.faculty_id
+                LEFT JOIN departments d ON d.id = s.department_id
+                WHERE s.department_id = ?
+                  AND ca.semester = ?
+                  AND NOT EXISTS (
+                      SELECT 1 FROM student_subjects ss
+                      WHERE ss.student_id = ?
+                        AND ss.subject_id = s.id
+                  )
+                ORDER BY s.subject_name
+            `).all(
+                student.department_id,
+                student.semester,
+                student.user_id
+            );
+
+            res.json({ subjects, total: subjects.length });
+        } catch (error) {
+            console.error("Available subjects error:", error);
+            res.status(500).json({
+                message: "Unable to load available subjects."
+            });
+        }
+    });
+
+    /* -----------------------------------------------------
+       ENROLL IN A SUBJECT
+       POST /api/student/enroll
+    ----------------------------------------------------- */
+
+    router.post("/enroll", (req, res) => {
+        try {
+            const student = getStudentOrRespond(req, res);
+            if (!student) return;
+
+            const subjectId = Number(req.body.subject_id);
+
+            if (!Number.isInteger(subjectId) || subjectId <= 0) {
+                return res.status(400).json({
+                    message: "Please select a valid subject."
+                });
+            }
+
+            const eligible = db.prepare(`
+                SELECT s.id
+                FROM subjects s
+                JOIN course_assignments ca ON ca.subject_id = s.id
+                WHERE s.id = ?
+                  AND s.department_id = ?
+                  AND ca.semester = ?
+                LIMIT 1
+            `).get(
+                subjectId,
+                student.department_id,
+                student.semester
+            );
+
+            if (!eligible) {
+                return res.status(403).json({
+                    message: "This subject is not available for your department and semester."
+                });
+            }
+
+            const result = db.prepare(`
+                INSERT OR IGNORE INTO student_subjects
+                    (student_id, subject_id)
+                VALUES (?, ?)
+            `).run(student.user_id, subjectId);
+
+            res.status(result.changes ? 201 : 200).json({
+                success: true,
+                message: result.changes
+                    ? "You are now enrolled in this subject!"
+                    : "You are already enrolled in this subject."
+            });
+        } catch (error) {
+            console.error("Subject enrollment error:", error);
+            res.status(500).json({
+                message: "Unable to enroll in this subject."
             });
         }
     });
@@ -448,6 +579,20 @@ module.exports = function createStudentRouter(
             if (!assignedSubject) {
                 return res.status(403).json({
                     message: "This subject is not assigned to your semester."
+                });
+            }
+
+            /* Verify the student is enrolled */
+
+            const enrollment = db.prepare(`
+                SELECT id
+                FROM student_subjects
+                WHERE student_id = ? AND subject_id = ?
+            `).get(student.user_id, subjectId);
+
+            if (!enrollment) {
+                return res.status(403).json({
+                    message: "Please enroll in this subject before submitting feedback."
                 });
             }
 

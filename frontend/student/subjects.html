@@ -129,6 +129,16 @@
                 </div>
             </div>
 
+            <div class="subject-view-tabs">
+                <button class="subject-view-tab active" data-subject-view="enrolled">
+                    My Enrolled Subjects
+                </button>
+                <button class="subject-view-tab" data-subject-view="explore">
+                    ✧ Explore Subjects
+                </button>
+            </div>
+
+            <div id="enrolledSubjectsView">
             <div class="subject-filter-row">
                 <button class="subject-filter active" data-filter="all">
                     All Subjects
@@ -148,6 +158,23 @@
                     <p>Your enrolled subjects will appear here.</p>
                 </div>
 
+            </div>
+            </div>
+
+            <div id="exploreSubjectsView" hidden>
+                <div class="explore-intro">
+                    <div>
+                        <h3>Discover your next subject.</h3>
+                        <p>Explore courses available for your department and semester.</p>
+                    </div>
+                    <span>✦</span>
+                </div>
+                <div id="availableSubjectsGrid" class="subjects-grid">
+                    <div class="subjects-loading">
+                        <span>✧</span>
+                        <p>Loading available subjects...</p>
+                    </div>
+                </div>
             </div>
 
         </section>
